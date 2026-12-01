@@ -25,7 +25,7 @@ const DocButton = ({ item, active, onSelect }) => (
     >
       <span
         aria-hidden="true"
-        className={`grid size-11 shrink-0 place-items-center rounded-xl text-lg font-bold transition-colors ${
+        className={`grid size-11 shrink-0 place-items-center rounded-xl pt-[0.4em] text-lg font-bold transition-colors ${
           active
             ? "bg-primary text-primary-content"
             : "bg-base-200 text-secondary/60 group-hover:text-secondary"

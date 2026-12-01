@@ -31,6 +31,7 @@ const ExecutiveDirector = lazy(() => import("@/pages/about/ExecutiveDirector"));
 const OrganizationalStructure = lazy(() => import("@/pages/about/OrganizationalStructure"));
 const QuarterlyFinancialReports = lazy(() => import("@/pages/reports/QuarterlyFinancialReports"));
 const AssociationProfile = lazy(() => import("@/pages/reports/AssociationProfile"));
+const OurProgramsPage = lazy(() => import("@/pages/programs/OurProgramsPage"));
 
 // Megamenu entries that have a richer page than the shared placeholder.
 const specialPages = {
@@ -43,6 +44,7 @@ const specialPages = {
   "organizational-structure": OrganizationalStructure,
   "quarterly-financial-reports": QuarterlyFinancialReports,
   profile: AssociationProfile,
+  "our-programs": OurProgramsPage,
   news: NewsPage,
   visit: VisitUs,
   feedback: ShareFeedback,
@@ -61,17 +63,24 @@ const pageElement = (page, fallback) => {
 // (hover sub-column) entry, so every link in the navbar — top-level or
 // nested — always resolves to a real, recognizable page. An entry with
 // children has no page of its own and redirects to its first child.
-const navRoutes = navSections.flatMap(({ label: section, basePath, pages }) => [
+// A section or entry with its own `page` renders it directly instead of
+// redirecting (used by "برامجنا", whose root is the programs page).
+const navRoutes = navSections.flatMap(
+  ({ label: section, basePath, page: sectionPage, pages }) => [
   {
     path: basePath,
-    element: <Navigate to={`${basePath}/${pages[0].slug}`} replace />,
+    element: sectionPage ? (
+      pageElement(sectionPage, { section, title: section })
+    ) : (
+      <Navigate to={`${basePath}/${pages[0].slug}`} replace />
+    ),
   },
   ...pages.flatMap(({ label, slug, page, children }) => {
     const path = `${basePath}/${slug}`;
 
     const route = {
       path,
-      element: children ? (
+      element: children && !page ? (
         <Navigate to={`${path}/${children[0].slug}`} replace />
       ) : (
         pageElement(page, { section, title: label })

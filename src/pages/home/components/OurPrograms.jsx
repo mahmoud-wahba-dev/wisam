@@ -1,167 +1,167 @@
 import { useState } from "react";
+import { Link } from "react-router";
+import { ArrowLeft } from "lucide-react";
 import {
-  Atom,
-  BookOpen,
-  Drama,
-  Film,
-  Image as ImageIcon,
-  Lightbulb,
-  Puzzle,
-  UtensilsCrossed,
-  Zap,
-} from "lucide-react";
+  OUR_PROGRAMS_PATH,
+  PROGRAMS_INTRO,
+  featuredSlugs,
+  findProgram,
+  programPath,
+} from "@/data/ourPrograms";
+import KindTag from "@/pages/programs/components/KindTag";
 
-import kid1 from "@/assets/imgs/kids/kid.webp";
-import kid2 from "@/assets/imgs/kids/kid2.webp";
-import kid3 from "@/assets/imgs/kids/kid3.webp";
-import kid4 from "@/assets/imgs/kids/kid4.webp";
-import kid5 from "@/assets/imgs/kids/kid5.webp";
-import kid6 from "@/assets/imgs/kids/kid6.webp";
-import kid7 from "@/assets/imgs/kids/kid7.webp";
-import kid8 from "@/assets/imgs/kids/kid8.webp";
-import kid9 from "@/assets/imgs/kids/kid9.webp";
+const featured = featuredSlugs.map(findProgram).filter(Boolean);
 
-const facilities = [
-  {
-    key: "theater",
-    name: "مسرح وسام",
-    title: "مسرح",
-    subtitle: "وسام",
-    icon: Drama,
-    image: kid1,
-  },
-  {
-    key: "child-museum",
-    name: "متحف الطفل",
-    title: "متحف",
-    subtitle: "الطفل",
-    icon: Puzzle,
-    image: kid2,
-  },
-  {
-    key: "museum",
-    name: "متحف وسام",
-    title: "متحف",
-    subtitle: "وسام",
-    icon: ImageIcon,
-    image: kid3,
-  },
-  {
-    key: "cinema",
-    name: "السينما",
-    title: "السينما",
-    icon: Film,
-    image: kid4,
-  },
-  {
-    key: "idea-lab",
-    name: "مختبر الأفكار",
-    title: "مختبر",
-    subtitle: "الأفكار",
-    icon: Lightbulb,
-    image: kid5,
-  },
-  {
-    key: "library",
-    name: "مكتبة وسام",
-    title: "مكتبة",
-    subtitle: "وسام",
-    icon: BookOpen,
-    image: kid6,
-  },
-  {
-    key: "dining",
-    name: "تجارب الطعام",
-    title: "تجارب",
-    subtitle: "الطعام",
-    icon: UtensilsCrossed,
-    image: kid7,
-  },
-  {
-    key: "academy",
-    name: "أكاديمية وسام",
-    title: "أكاديمية",
-    subtitle: "وسام",
-    icon: Atom,
-    image: kid8,
-  },
-  {
-    key: "energy",
-    name: "معرض الطاقة",
-    title: "معرض",
-    subtitle: "الطاقة",
-    icon: Zap,
-    image: kid9,
-  },
-];
+// Entrance animation: the shared `menu-item-in` keyframes (index.css), with no
+// JS animation library on the home page's critical path.
+const enter = "menu-item-in motion-reduce:animate-none";
 
-const DEFAULT_ACTIVE = 3;
-
-const Marafeqna = () => {
-  const [activeIndex, setActiveIndex] = useState(DEFAULT_ACTIVE);
+// One panel of the showcase. Only the active panel is expanded: it shows the
+// program's details and a link to its dialog. The others collapse to a title
+// and open on hover, focus or tap.
+const Panel = ({ item, index, active, onActivate }) => {
+  const { group, program, details, cover } = item;
+  const images = (details.images ?? []).slice(0, 3);
 
   return (
-    <section className="relative isolate flex min-h-screen items-center overflow-hidden bg-secondary py-20 text-white lg:py-24">
-      {/* Cross-fading facility backdrop */}
-      <div className="absolute inset-0 -z-20">
-        {facilities.map((facility, index) => (
-          <img
-            key={facility.key}
-            src={facility.image}
-            alt=""
-            aria-hidden="true"
-            decoding="async"
-            className={`absolute inset-0 h-full w-full object-cover transition-all duration-1000 ease-out ${
-              index === activeIndex ? "scale-100 opacity-100" : "scale-110 opacity-0"
-            }`}
-          />
-        ))}
-      </div>
+    <article
+      onMouseEnter={onActivate}
+      onFocusCapture={onActivate}
+      className={`relative isolate overflow-hidden rounded-3xl bg-secondary
+        transition-[flex-grow,height] duration-700 ease-out motion-reduce:transition-none
+        lg:h-auto lg:basis-0 ${
+          active ? "h-104 lg:grow-4" : "h-24 lg:grow"
+        }`}
+    >
+      <img
+        src={cover}
+        alt=""
+        loading="lazy"
+        decoding="async"
+        className={`absolute inset-0 -z-20 size-full object-cover transition-transform duration-700
+          ease-out motion-reduce:transition-none ${active ? "scale-100" : "scale-110"}`}
+      />
+      <div
+        aria-hidden="true"
+        className={`absolute inset-0 -z-10 transition-colors duration-700 ${
+          active
+            ? "bg-linear-to-t from-secondary via-secondary/55 to-secondary/10"
+            : "bg-secondary/70"
+        }`}
+      />
 
-      {/* Brand-tinted overlays */}
-      <div className="absolute inset-0 -z-10 bg-gradient-to-l from-secondary/95 via-secondary/70 to-secondary/35" />
-      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-secondary/80 via-secondary/10 to-secondary/40" />
-      <div className="absolute inset-0 -z-10 bg-accent/10" />
+      {active ? (
+        <div
+          style={{ animationDelay: "150ms" }}
+          className={`${enter} absolute inset-x-0 bottom-0 p-6 text-white sm:p-8`}
+        >
+          <KindTag kind={details.kind} className="mb-3 backdrop-blur-md" />
+          <h3 className="text-2xl font-extrabold leading-snug sm:text-3xl">
+            {program.name}
+          </h3>
+          {details.tagline && (
+            <p className="mt-2 max-w-md text-base leading-relaxed text-white/85">
+              {details.tagline}
+            </p>
+          )}
+          {details.description && (
+            <p className="mt-2 line-clamp-3 max-w-md text-sm leading-relaxed text-white/75">
+              {details.description}
+            </p>
+          )}
 
-      <div className="container relative z-10 flex justify-start">
-        <div>
-          <h2 data-aos="fade-right" className="mb-8 text-4xl font-bold sm:text-5xl lg:mb-10">برامجنا</h2>
-
-          <div dir="ltr" className="grid w-fit grid-cols-3 gap-3 sm:gap-5 lg:gap-9 xl:gap-12">
-            {facilities.map(({ key, name, title, subtitle, icon: Icon }, index) => {
-              const isActive = index === activeIndex;
-
-              // AOS lives on the wrapper: React rewriting the button's className would strip `aos-animate`.
-              return (
-                <div key={key} data-aos="zoom-in" data-aos-delay={index * 60}>
-                <button
-                  type="button"
-                  aria-label={name}
-                  aria-pressed={isActive}
-                  onMouseEnter={() => setActiveIndex(index)}
-                  onFocus={() => setActiveIndex(index)}
-                  onClick={() => setActiveIndex(index)}
-                  className={`flex size-24 flex-col items-center justify-center gap-2 rounded-3xl border-2 p-2 text-center transition-colors duration-300 sm:size-28 sm:gap-3 xl:size-32 ${
-                    isActive
-                      ? "border-white bg-primary text-primary-content shadow-2xl shadow-primary/40"
-                      : "border-white/80 bg-white/10 text-white backdrop-blur-md hover:bg-white/20"
-                  } focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/60`}
+          {images.length > 0 && (
+            <ul className="mt-4 flex gap-2">
+              {images.map((src) => (
+                <li
+                  key={src}
+                  className="size-14 overflow-hidden rounded-xl border border-white/40"
                 >
-                  <Icon className="size-7 sm:size-8" strokeWidth={1.5} aria-hidden="true" />
-                  <span className="text-xs font-bold leading-tight sm:text-sm xl:text-base">
-                    {title}
-                    {subtitle && (
-                      <>
-                        <br />
-                        {subtitle}
-                      </>
-                    )}
-                  </span>
-                </button>
-                </div>
-              );
-            })}
+                  <img
+                    src={src}
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                    className="size-full object-cover"
+                  />
+                </li>
+              ))}
+            </ul>
+          )}
+
+          <Link
+            to={programPath(group, program)}
+            className="btn btn-primary mt-5 rounded-full px-6"
+          >
+            اكتشف البرنامج
+            <ArrowLeft className="size-4" aria-hidden="true" />
+          </Link>
+        </div>
+      ) : (
+        // The whole collapsed panel is the button that opens it (tap / keyboard).
+        <button
+          type="button"
+          onClick={onActivate}
+          aria-label={`عرض ${program.name}`}
+          className="absolute inset-0 flex items-center gap-4 px-6 text-white focus-visible:outline-none
+            focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-primary/60 lg:flex-col
+            lg:justify-center lg:px-2"
+        >
+          <span className="grid size-10 shrink-0 place-items-center rounded-full border border-white/60 text-sm font-bold">
+            {String(index + 1).padStart(2, "0")}
+          </span>
+          <span className="text-start text-lg font-bold leading-snug lg:text-center lg:[writing-mode:vertical-rl]">
+            {program.name}
+          </span>
+        </button>
+      )}
+    </article>
+  );
+};
+
+const Marafeqna = () => {
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  return (
+    <section className="relative isolate overflow-hidden bg-secondary py-20 text-white lg:py-24">
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 -z-10 bg-linear-to-br from-secondary via-secondary to-accent/30"
+      />
+
+      <div className="container">
+        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <div className="max-w-2xl">
+            <h2 className={`${enter} text-4xl font-bold sm:text-5xl`}>برامجنا</h2>
+            <span className="mt-4 block h-1 w-16 rounded-full bg-primary" />
+            <p
+              style={{ animationDelay: "100ms" }}
+              className={`${enter} mt-5 text-base leading-loose text-white/80 sm:text-lg`}
+            >
+              {PROGRAMS_INTRO}
+            </p>
           </div>
+
+          <Link
+            to={OUR_PROGRAMS_PATH}
+            className="btn btn-outline w-fit shrink-0 rounded-full border-white/60 px-6 text-white
+              hover:border-primary hover:bg-primary hover:text-primary-content"
+          >
+            كل البرامج
+            <ArrowLeft className="size-4" aria-hidden="true" />
+          </Link>
+        </div>
+
+        <div className="mt-10 flex flex-col gap-3 lg:h-136 lg:flex-row lg:gap-4">
+          {featured.map((item, index) => (
+            <Panel
+              key={item.program.slug}
+              item={item}
+              index={index}
+              active={index === activeIndex}
+              onActivate={() => setActiveIndex(index)}
+            />
+          ))}
         </div>
       </div>
     </section>

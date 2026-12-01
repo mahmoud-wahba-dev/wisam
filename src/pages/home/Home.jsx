@@ -1,5 +1,6 @@
 import HappenNow from "./components/HappenNow";
 import Hero from "./components/Hero";
+import TodaySlider from "./components/TodaySlider";
 import OurProducts from "./components/OurProducts";
 import Marafeqna from "./components/OurPrograms";
 import News from "./components/News";
@@ -14,6 +15,7 @@ const Home = () => {
       <Hero />
       <Marafeqna />
       <HappenNow />
+      <TodaySlider />
       <OurProducts />
       <Stats />
       {/* <Packages /> */}

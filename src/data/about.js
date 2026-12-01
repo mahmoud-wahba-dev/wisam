@@ -65,7 +65,7 @@ export const assemblyArticles = [
     title: "المادة الرابعة",
     // TODO: the source continues «، والنطاق الجغرافي لخدماتها …» on its next
     // page. Add the rest of the sentence once that page is available.
-    text: "يكون مقر الجمعية الرئيس في منطقة منطقة الرياض بمدينة مدينة الرياض.",
+    text: "يكون مقر الجمعية الرئيس في منطقة الرياض بمدينة الرياض.",
   },
 ];
 

@@ -40,20 +40,15 @@ const MemberCard = ({ name, number }) => (
 
       <span
         aria-hidden="true"
+        // pt-[0.4em]: Shamel Sans One digits sit ~0.2em above the line-box
+        // center, so this nudges them to the true center of the circle.
         className="relative grid size-14 shrink-0 place-items-center rounded-full bg-secondary
-          text-2xl font-bold text-secondary-content"
+          pt-[0.4em] text-xl font-bold tabular-nums text-secondary-content"
       >
-        {name.charAt(0)}
+        {String(number).padStart(2, "0")}
       </span>
       <span className="relative flex-1 text-base font-bold leading-relaxed text-secondary sm:text-lg">
         {name}
-      </span>
-      <span
-        aria-hidden="true"
-        className="relative self-start text-3xl font-bold tabular-nums text-accent/25
-          transition-colors duration-300 group-hover:text-accent/60"
-      >
-        {String(number).padStart(2, "0")}
       </span>
     </div>
   </motion.li>
