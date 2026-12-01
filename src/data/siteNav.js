@@ -11,22 +11,47 @@ export const navSections = [
         label: "الجمعية العمومية",
         slug: "general-assembly",
         children: [
-          { label: "أعضاء الجمعية العمومية", slug: "members", page: "assembly-members" },
-          { label: "محاضر الجمعية العمومية", slug: "minutes" },
+          {
+            label: "أعضاء الجمعية العمومية",
+            slug: "members",
+            page: "assembly-members",
+          },
+
+          {
+            label: "محاضر الجمعية العمومية",
+            slug: "minutes",
+            page: "assembly-minutes",
+          },
         ],
       },
       {
         label: "مجلس الإدارة",
         slug: "board-of-directors",
         children: [
-          { label: "أعضاء مجلس الإدارة", slug: "members", page: "board-members" },
-          { label: "محاضر مجلس الإدارة", slug: "minutes" },
+          {
+            label: "أعضاء مجلس الإدارة",
+            slug: "members",
+            page: "board-members",
+          },
+          {
+            label: "محاضر مجلس الإدارة",
+            slug: "minutes",
+            page: "board-minutes",
+          },
           { label: "القرارات", slug: "resolutions" },
         ],
       },
-      { label: "المدير التنفيذي", slug: "executive-director" },
+      {
+        label: "المدير التنفيذي",
+        slug: "executive-director",
+        page: "executive-director",
+      },
       { label: "التوجه الاستراتيجي", slug: "strategic-dir" },
-      { label: "الهيكل التنظيمي", slug: "organizational-structure" },
+      {
+        label: "الهيكل التنظيمي",
+        slug: "organizational-structure",
+        page: "organizational-structure",
+      },
     ],
   },
   {
@@ -61,9 +86,13 @@ export const navSections = [
     label: "التقارير",
     basePath: "/reports",
     pages: [
-      { label: "الملف التعريفي", slug: "profile" },
+      { label: "الملف التعريفي", slug: "profile", page: "profile" },
       { label: "تقرير المنجزات الربعية", slug: "quarterly-achievements" },
-      { label: "التقرير المالية الربعية", slug: "quarterly-financial-reports" },
+      {
+        label: "التقارير المالية الربعية",
+        slug: "quarterly-financial-reports",
+        page: "quarterly-financial-reports",
+      },
     ],
   },
 
@@ -74,7 +103,11 @@ export const navSections = [
       { label: "زرنا ", slug: "visit", page: "visit" },
       { label: "شاركنا رأيك", slug: "feedback", page: "feedback" },
       { label: "اتصل بنا", slug: "contact-us", page: "contact-us" },
-      { label: "قيم تجربتك معنا", slug: "rate-experience", page: "rate-experience" },
+      {
+        label: "قيم تجربتك معنا",
+        slug: "rate-experience",
+        page: "rate-experience",
+      },
     ],
   },
   {

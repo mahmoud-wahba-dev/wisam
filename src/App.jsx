@@ -1,32 +1,48 @@
 import "./App.css";
+import { lazy } from "react";
 import { createBrowserRouter, Navigate, RouterProvider } from "react-router";
 import MasterLayout from "./layout/MasterLayout";
 import Home from "@/pages/home/Home";
-import SectionPage from "@/pages/section/SectionPage";
-import Programs from "@/pages/programs/Programs";
-import ProgramDetail from "@/pages/programs/ProgramDetail";
-import Products from "@/pages/products/Products";
-import Memberships from "@/pages/memberships/Memberships";
-import Join from "@/pages/join/Join";
-import NewsPage from "@/pages/media/NewsPage";
-import NewsDetail from "@/pages/media/NewsDetail";
-import VisitUs from "@/pages/contact/VisitUs";
-import ShareFeedback from "@/pages/contact/ShareFeedback";
-import ContactUs from "@/pages/contact/ContactUs";
-import RateExperience from "@/pages/contact/RateExperience";
-import Volunteer from "@/pages/join/Volunteer";
-import Careers from "@/pages/join/Careers";
-import NotFound from "@/pages/not-found/NotFound";
-import Story from "@/pages/about/Story";
-import AssemblyMembers from "@/pages/about/AssemblyMembers";
-import BoardMembers from "@/pages/about/BoardMembers";
 import { navSections } from "@/data/siteNav";
+
+// Every page except Home is its own chunk, so a visitor only downloads the
+// code for the pages they open. <Suspense> lives in MasterLayout.
+const SectionPage = lazy(() => import("@/pages/section/SectionPage"));
+const Programs = lazy(() => import("@/pages/programs/Programs"));
+const ProgramDetail = lazy(() => import("@/pages/programs/ProgramDetail"));
+const Products = lazy(() => import("@/pages/products/Products"));
+const Memberships = lazy(() => import("@/pages/memberships/Memberships"));
+const Join = lazy(() => import("@/pages/join/Join"));
+const NewsPage = lazy(() => import("@/pages/media/NewsPage"));
+const NewsDetail = lazy(() => import("@/pages/media/NewsDetail"));
+const VisitUs = lazy(() => import("@/pages/contact/VisitUs"));
+const ShareFeedback = lazy(() => import("@/pages/contact/ShareFeedback"));
+const ContactUs = lazy(() => import("@/pages/contact/ContactUs"));
+const RateExperience = lazy(() => import("@/pages/contact/RateExperience"));
+const Volunteer = lazy(() => import("@/pages/join/Volunteer"));
+const Careers = lazy(() => import("@/pages/join/Careers"));
+const NotFound = lazy(() => import("@/pages/not-found/NotFound"));
+const Story = lazy(() => import("@/pages/about/Story"));
+const AssemblyMembers = lazy(() => import("@/pages/about/AssemblyMembers"));
+const AssemblyMinutes = lazy(() => import("@/pages/about/AssemblyMinutes"));
+const BoardMembers = lazy(() => import("@/pages/about/BoardMembers"));
+const BoardMinutes = lazy(() => import("@/pages/about/BoardMinutes"));
+const ExecutiveDirector = lazy(() => import("@/pages/about/ExecutiveDirector"));
+const OrganizationalStructure = lazy(() => import("@/pages/about/OrganizationalStructure"));
+const QuarterlyFinancialReports = lazy(() => import("@/pages/reports/QuarterlyFinancialReports"));
+const AssociationProfile = lazy(() => import("@/pages/reports/AssociationProfile"));
 
 // Megamenu entries that have a richer page than the shared placeholder.
 const specialPages = {
   story: Story,
   "assembly-members": AssemblyMembers,
+  "assembly-minutes": AssemblyMinutes,
   "board-members": BoardMembers,
+  "board-minutes": BoardMinutes,
+  "executive-director": ExecutiveDirector,
+  "organizational-structure": OrganizationalStructure,
+  "quarterly-financial-reports": QuarterlyFinancialReports,
+  profile: AssociationProfile,
   news: NewsPage,
   visit: VisitUs,
   feedback: ShareFeedback,

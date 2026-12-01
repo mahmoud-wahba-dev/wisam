@@ -2,6 +2,13 @@ import bandar from "@/assets/imgs/board/bandar.jpg";
 import omar from "@/assets/imgs/board/omar.jpg";
 import mubarak from "@/assets/imgs/board/mubarak.jpg";
 import ibrahim from "@/assets/imgs/board/ibrahim.jpg";
+import assemblyMinutesPdf from "@/assets/files/محضر_اجتماع_الجمعية_العمومية_العادية_1.pdf";
+import boardDecision1 from "@/assets/files/قرار اجتماع مجلس الإدارة -ت- 1.pdf";
+import boardDecision2 from "@/assets/files/قرار اجتماع مجلس الإدارة -ت-2.pdf";
+import boardDecision3 from "@/assets/files/قرار اجتماع مجلس الإدارة -ت-3.pdf";
+import boardTopics4 from "@/assets/files/محاور اجتماع مجلس الإدارة -ت-4.pdf";
+import organizationalStructurePdf from "@/assets/files/الهيكل التنظيمي.pdf";
+import { PHONE_DISPLAY, PHONE_HREF, WHATSAPP_HREF } from "@/data/contact";
 
 // Copy for the "عن وسام" pages, taken from the association's profile and bylaws.
 
@@ -62,12 +69,83 @@ export const assemblyArticles = [
   },
 ];
 
+// Minutes of the general assembly meetings, shown on the minutes page.
+export const assemblyMinutes = [
+  {
+    id: "ordinary-1",
+    title: "محضر اجتماع الجمعية العمومية العادية",
+    description:
+      "محضر الاجتماع الأول للجمعية العمومية العادية، متاح للاطلاع والتحميل بصيغة PDF.",
+    session: "الاجتماع الأول",
+    year: "2026م",
+    pages: 3,
+    file: assemblyMinutesPdf,
+  },
+];
+
+// Documents from the board of directors meeting, shown on the minutes page.
+export const boardMinutes = [
+  {
+    id: "decision-1",
+    order: 1,
+    title: "قرار اجتماع مجلس الإدارة",
+    part: "ت-1",
+    pages: 2,
+    file: boardDecision1,
+  },
+  {
+    id: "decision-2",
+    order: 2,
+    title: "قرار اجتماع مجلس الإدارة",
+    part: "ت-2",
+    pages: 1,
+    file: boardDecision2,
+  },
+  {
+    id: "decision-3",
+    order: 3,
+    title: "قرار اجتماع مجلس الإدارة",
+    part: "ت-3",
+    pages: 3,
+    file: boardDecision3,
+  },
+  {
+    id: "topics-4",
+    order: 4,
+    title: "محاور اجتماع مجلس الإدارة",
+    part: "ت-4",
+    pages: 1,
+    file: boardTopics4,
+  },
+];
+
+// Photo/name supplied by the association. TODO: add the director's direct
+// phone number; it currently falls back to the main line.
+export const executiveDirector = {
+  name: "بندر بن عايض الرقاص",
+  role: "المدير التنفيذي",
+  bio: "يتولى الإدارة التنفيذية للجمعية وقيادة فرق العمل لتنفيذ البرامج والمبادرات وتحقيق أهداف الجمعية.",
+  photo: bandar,
+  phoneDisplay: PHONE_DISPLAY,
+  phoneHref: PHONE_HREF,
+  whatsappHref: WHATSAPP_HREF,
+};
+
+// Organizational chart document shown on the organizational structure page.
+export const organizationalStructure = {
+  title: "الهيكل التنظيمي",
+  description:
+    "الهيكل التنظيمي لجمعية وسام، يوضح الوحدات الإدارية وارتباطاتها التنظيمية.",
+  pages: 1,
+  file: organizationalStructurePdf,
+};
+
 // `featured` members get the large cards at the top of the page. Replace the
 // files in assets/imgs/board with higher-resolution originals when available; a
 // member without `photo` gets an initial-letter avatar.
 export const boardMembers = [
   { name: "بندر بن عايض الرقاص", role: "رئيس مجلس الإدارة", photo: bandar, featured: true },
-  { name: "عمر بن محمد الخطاف", role: "رئيس مجلس الإدارة", photo: omar, featured: true },
+  { name: "عمر بن محمد الخطاف", role: "نائب رئيس مجلس الإدارة", photo: omar, featured: true },
   { name: "مبارك بن فهد الهويشل", role: "عضو مجلس الإدارة", photo: mubarak },
   { name: "إبراهيم بن عبد الله المطلق", role: "عضو مجلس الإدارة", photo: ibrahim },
   { name: "عاصم بن عبد الله الغيث", role: "عضو مجلس الإدارة" },

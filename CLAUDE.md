@@ -21,3 +21,8 @@ Arabic, right-to-left marketing site (`<html lang="ar" dir="rtl">`).
 - Animation: use `motion` by default (hover, `whileInView` reveals, layout, springs). Add GSAP + ScrollTrigger only for pinned or scrubbed scroll timelines. AOS is legacy: don't add new `data-aos` usage, and move sections to `motion` when you touch them. Always respect `prefers-reduced-motion`.
 - Use design tokens from `@theme` and daisyUI themes, not hard-coded hex values.
 - Secrets go in `.env.local` (gitignored). Never prefix a secret with `VITE_`, because those values are bundled into the client.
+
+## Project memory
+
+Full handoff, completed pages, routing, and pending tasks live in the global memory:
+`C:\Users\devma\.claude\docs\WISSAM_PROJECT_MEMORY.md`. Read it before starting work.
