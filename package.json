@@ -7,11 +7,14 @@
     "dev": "vite --open",
     "build": "vite build",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "sync-photos": "node --env-file=.env.local scripts/sync-photos.mjs",
+    "upload-photos": "node --env-file=.env.local scripts/compress-upload.mjs"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.3",
     "aos": "^2.3.4",
+    "cloudinary": "^2.11.0",
     "clsx": "^2.1.1",
     "lucide-react": "^1.66.0",
     "motion": "^14.12.0",
@@ -31,6 +34,7 @@
     "babel-plugin-react-compiler": "^1.0.0",
     "daisyui": "^5.7.50",
     "oxlint": "^1.88.0",
+    "sharp": "^0.35.6",
     "vite": "^8.3.4"
   }
 }

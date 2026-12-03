@@ -32,6 +32,7 @@ const OrganizationalStructure = lazy(() => import("@/pages/about/OrganizationalS
 const QuarterlyFinancialReports = lazy(() => import("@/pages/reports/QuarterlyFinancialReports"));
 const AssociationProfile = lazy(() => import("@/pages/reports/AssociationProfile"));
 const OurProgramsPage = lazy(() => import("@/pages/programs/OurProgramsPage"));
+const ProgramPage = lazy(() => import("@/pages/programs/ProgramPage"));
 
 // Megamenu entries that have a richer page than the shared placeholder.
 const specialPages = {
@@ -45,6 +46,7 @@ const specialPages = {
   "quarterly-financial-reports": QuarterlyFinancialReports,
   profile: AssociationProfile,
   "our-programs": OurProgramsPage,
+  program: ProgramPage,
   news: NewsPage,
   visit: VisitUs,
   feedback: ShareFeedback,

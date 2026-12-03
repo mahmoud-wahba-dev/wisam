@@ -1,4 +1,4 @@
-import { OUR_PROGRAMS_PATH, programGroups } from "@/data/ourPrograms";
+import { OUR_PROGRAMS_PATH, programs } from "@/data/ourPrograms";
 
 // Single source of truth for the megamenu structure. The navbar builds its
 // menus from this list and the router builds one page per entry, so labels and
@@ -72,20 +72,12 @@ export const navSections = [
   {
     label: "برامجنا",
     basePath: OUR_PROGRAMS_PATH,
-    // The section root and every group render the shared programs page (no
-    // redirect), so closing a program dialog can return to /our-programs.
+    // The section root is the programs page; each program has its own page.
     page: "our-programs",
-    // One entry per group, with its programs as children. Every program opens
-    // the shared programs page, which shows that program's detail dialog.
-    pages: programGroups.map(({ slug, title, programs }) => ({
-      label: title,
+    pages: programs.map(({ slug, name }) => ({
+      label: name,
       slug,
-      page: "our-programs",
-      children: programs.map((program) => ({
-        label: program.name,
-        slug: program.slug,
-        page: "our-programs",
-      })),
+      page: "program",
     })),
   },
   {

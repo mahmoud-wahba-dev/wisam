@@ -4,8 +4,6 @@ import { CardBody, CardContainer, CardItem } from "@/componets/ui/3d-card";
 import { ProductPrice } from "@/componets/ui/ProductPrice";
 
 const OurProducts = () => {
-  const featured = products[0];
-
   return (
     <section className="bg-accent py-16">
       <div className="container">
@@ -16,28 +14,30 @@ const OurProducts = () => {
           </Link>
         </div>
 
-        <div data-aos="zoom-in-up" data-aos-delay="150" className="max-w-sm">
-          <CardContainer>
-            <CardBody as="article" className="flex w-full flex-col rounded-3xl bg-white text-secondary shadow-lg shadow-black/10">
-              <CardItem translateZ={40} className="w-full">
-                <img
-                  src={featured.image}
-                  alt={featured.title}
-                  loading="lazy"
-                  className="aspect-4/3 w-full rounded-t-3xl object-cover"
-                />
-              </CardItem>
-              <CardItem translateZ={25} className="flex flex-1 flex-col p-5">
-                <h3 className="text-2xl font-extrabold leading-snug">
-                  {featured.title}
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-secondary/75">
-                  {featured.description}
-                </p>
-                <ProductPrice product={featured} className="mt-4" />
-              </CardItem>
-            </CardBody>
-          </CardContainer>
+        <div data-aos="zoom-in-up" data-aos-delay="150" className="grid gap-6 sm:grid-cols-2 max-w-2xl">
+          {products.slice(0, 2).map((product) => (
+            <CardContainer key={product.id}>
+              <CardBody as="article" className="flex w-full flex-col rounded-3xl bg-white text-secondary shadow-lg shadow-black/10">
+                <CardItem translateZ={40} className="w-full">
+                  <img
+                    src={product.image}
+                    alt={product.title}
+                    loading="lazy"
+                    className="aspect-4/3 w-full rounded-t-3xl object-cover"
+                  />
+                </CardItem>
+                <CardItem translateZ={25} className="flex flex-1 flex-col p-5">
+                  <h3 className="text-2xl font-extrabold leading-snug">
+                    {product.title}
+                  </h3>
+                  <p className="mt-3 text-sm leading-relaxed text-secondary/75">
+                    {product.description}
+                  </p>
+                  <ProductPrice product={product} className="mt-4" />
+                </CardItem>
+              </CardBody>
+            </CardContainer>
+          ))}
         </div>
       </div>
     </section>

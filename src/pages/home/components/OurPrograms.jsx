@@ -4,25 +4,20 @@ import { ArrowLeft } from "lucide-react";
 import {
   OUR_PROGRAMS_PATH,
   PROGRAMS_INTRO,
-  featuredSlugs,
-  findProgram,
+  featuredPrograms,
   programPath,
 } from "@/data/ourPrograms";
 import KindTag from "@/pages/programs/components/KindTag";
-
-const featured = featuredSlugs.map(findProgram).filter(Boolean);
+import ProgramCover from "@/pages/programs/components/ProgramCover";
 
 // Entrance animation: the shared `menu-item-in` keyframes (index.css), with no
 // JS animation library on the home page's critical path.
 const enter = "menu-item-in motion-reduce:animate-none";
 
 // One panel of the showcase. Only the active panel is expanded: it shows the
-// program's details and a link to its dialog. The others collapse to a title
+// program's details and a link to its page. The others collapse to a title
 // and open on hover, focus or tap.
-const Panel = ({ item, index, active, onActivate }) => {
-  const { group, program, details, cover } = item;
-  const images = (details.images ?? []).slice(0, 3);
-
+const Panel = ({ program, index, active, onActivate }) => {
   return (
     <article
       onMouseEnter={onActivate}
@@ -33,13 +28,11 @@ const Panel = ({ item, index, active, onActivate }) => {
           active ? "h-104 lg:grow-4" : "h-24 lg:grow"
         }`}
     >
-      <img
-        src={cover}
-        alt=""
-        loading="lazy"
-        decoding="async"
-        className={`absolute inset-0 -z-20 size-full object-cover transition-transform duration-700
-          ease-out motion-reduce:transition-none ${active ? "scale-100" : "scale-110"}`}
+      <ProgramCover
+        program={program}
+        sizes="(min-width: 1024px) 50vw, 100vw"
+        className={`absolute inset-0 -z-20 size-full object-cover transition-[opacity,scale] duration-700
+          ease-out ${active ? "scale-100" : "scale-110"}`}
       />
       <div
         aria-hidden="true"
@@ -55,42 +48,23 @@ const Panel = ({ item, index, active, onActivate }) => {
           style={{ animationDelay: "150ms" }}
           className={`${enter} absolute inset-x-0 bottom-0 p-6 text-white sm:p-8`}
         >
-          <KindTag kind={details.kind} className="mb-3 backdrop-blur-md" />
+          <KindTag kind={program.kind} solid className="mb-3" />
           <h3 className="text-2xl font-extrabold leading-snug sm:text-3xl">
             {program.name}
           </h3>
-          {details.tagline && (
+          {program.tagline && (
             <p className="mt-2 max-w-md text-base leading-relaxed text-white/85">
-              {details.tagline}
+              {program.tagline}
             </p>
           )}
-          {details.description && (
+          {program.description && (
             <p className="mt-2 line-clamp-3 max-w-md text-sm leading-relaxed text-white/75">
-              {details.description}
+              {program.description[0]}
             </p>
-          )}
-
-          {images.length > 0 && (
-            <ul className="mt-4 flex gap-2">
-              {images.map((src) => (
-                <li
-                  key={src}
-                  className="size-14 overflow-hidden rounded-xl border border-white/40"
-                >
-                  <img
-                    src={src}
-                    alt=""
-                    loading="lazy"
-                    decoding="async"
-                    className="size-full object-cover"
-                  />
-                </li>
-              ))}
-            </ul>
           )}
 
           <Link
-            to={programPath(group, program)}
+            to={programPath(program)}
             className="btn btn-primary mt-5 rounded-full px-6"
           >
             اكتشف البرنامج
@@ -153,10 +127,10 @@ const Marafeqna = () => {
         </div>
 
         <div className="mt-10 flex flex-col gap-3 lg:h-136 lg:flex-row lg:gap-4">
-          {featured.map((item, index) => (
+          {featuredPrograms.map((program, index) => (
             <Panel
-              key={item.program.slug}
-              item={item}
+              key={program.slug}
+              program={program}
               index={index}
               active={index === activeIndex}
               onActivate={() => setActiveIndex(index)}

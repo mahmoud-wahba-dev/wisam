@@ -1,4 +1,3 @@
-import bandar from "@/assets/imgs/board/bandar.jpg";
 import omar from "@/assets/imgs/board/omar.jpg";
 import mubarak from "@/assets/imgs/board/mubarak.jpg";
 import ibrahim from "@/assets/imgs/board/ibrahim.jpg";
@@ -47,7 +46,7 @@ export const assemblyMembers = [
   "محمد أحمد محمد الحمدان",
   "مبارك فهد مبارك الهويشل",
   "عبدالله محمد بن علي الرسي",
-  "بندر عايض بن صعيقر الرقاص",
+  "محمد بن صالح الفوزان",
   "عاصم عبدالله عبدالعزيز الغيث",
   "إبراهيم عبدالله بن عبدالعزيز المطلق",
   "عبدالملك حمد محمد الشثري",
@@ -122,10 +121,10 @@ export const boardMinutes = [
 // Photo/name supplied by the association. TODO: add the director's direct
 // phone number; it currently falls back to the main line.
 export const executiveDirector = {
-  name: "بندر بن عايض الرقاص",
+  name: "أ. محمد بن صالح الفوزان",
   role: "المدير التنفيذي",
   bio: "يتولى الإدارة التنفيذية للجمعية وقيادة فرق العمل لتنفيذ البرامج والمبادرات وتحقيق أهداف الجمعية.",
-  photo: bandar,
+  photo: null,
   phoneDisplay: PHONE_DISPLAY,
   phoneHref: PHONE_HREF,
   whatsappHref: WHATSAPP_HREF,
@@ -144,7 +143,7 @@ export const organizationalStructure = {
 // files in assets/imgs/board with higher-resolution originals when available; a
 // member without `photo` gets an initial-letter avatar.
 export const boardMembers = [
-  { name: "بندر بن عايض الرقاص", role: "رئيس مجلس الإدارة", photo: bandar, featured: true },
+  { name: "أ. محمد بن صالح الفوزان", role: "رئيس مجلس الإدارة", photo: null, featured: true },
   { name: "عمر بن محمد الخطاف", role: "نائب رئيس مجلس الإدارة", photo: omar, featured: true },
   { name: "مبارك بن فهد الهويشل", role: "عضو مجلس الإدارة", photo: mubarak },
   { name: "إبراهيم بن عبد الله المطلق", role: "عضو مجلس الإدارة", photo: ibrahim },
