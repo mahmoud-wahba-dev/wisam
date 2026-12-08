@@ -14,20 +14,25 @@ const PartnerCard = ({ name, logo }) => (
 
 const Partners = () => {
   return (
-    <section className="bg-secondary py-16 lg:py-20">
+    <section className="bg-white py-16 lg:py-20">
       <div className="container">
-        <h2 data-aos="fade-up" className="mb-10 text-center text-4xl font-bold text-white sm:text-5xl">
+        <h2
+          data-aos="fade-up"
+          className="mb-10 text-center text-4xl font-bold text-secondary sm:text-5xl"
+        >
           شركاء <span className="text-primary">النجاح</span>
         </h2>
       </div>
 
       <div data-aos="fade-up" data-aos-delay="100">
         {/* ~30s per loop: between "normal" (40s) and "fast" (20s), so it feels
-            noticeably quicker while the logos stay legible. */}
+            noticeably quicker while the logos stay legible. direction="right"
+            scrolls logos left → right. */}
         <InfiniteMovingCards
           items={partners}
           getKey={(partner) => partner.id}
           renderItem={(partner) => <PartnerCard {...partner} />}
+          direction="right"
           speed="30s"
         />
       </div>

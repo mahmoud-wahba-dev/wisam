@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(rtk git *)",
+      "Bash(rtk ls *)",
+      "Bash(curl -s http://localhost:5174/)",
+      "Bash(curl -s http://localhost:5173/)",
+      "Bash(rtk npx *)",
+      "WebFetch(domain:cloudinary.com)"
+    ]
+  }
+}
