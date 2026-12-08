@@ -3,6 +3,7 @@ import omar from "@/assets/imgs/board/omar.jpg";
 import mubarak from "@/assets/imgs/board/mubarak.jpg";
 import ibrahim from "@/assets/imgs/board/ibrahim.jpg";
 import storySide from "@/assets/imgs/story/side.jpg";
+import crownPrince from "@/assets/imgs/story/crown-prince.webp";
 import assemblyMinutesPdf from "@/assets/files/محضر_اجتماع_الجمعية_العمومية_العادية_1.pdf";
 import boardDecision1 from "@/assets/files/قرار اجتماع مجلس الإدارة -ت- 1.pdf";
 import boardDecision2 from "@/assets/files/قرار اجتماع مجلس الإدارة -ت-2.pdf";
@@ -26,10 +27,9 @@ export const story = {
   lead: "كل حكاية عظيمة تبدأ من فكرة بسيطة",
   year: "2014م",
   // Side photo beside the timeline. Swap `side.jpg` when a dedicated asset
-  // arrives. Crown Prince portrait: drop `crown-prince.webp` in the same folder
-  // and wire it here when available.
+  // arrives. Crown Prince portrait lives in `story/crown-prince.webp`.
   sideImage: storySide,
-  crownPrinceImage: null,
+  crownPrinceImage: crownPrince,
   // Read top to bottom, the chapter texts are the full story. Each title is a
   // phrase from that same text.
   chapters: [
