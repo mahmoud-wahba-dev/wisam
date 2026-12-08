@@ -86,7 +86,7 @@ const Chapter = ({ title, text, year }) => (
   </li>
 );
 
-/* Story chapters along a line that fills as the page scrolls. */
+/* Story chapters along a line that fills as the page scrolls, with a side image. */
 const Timeline = () => {
   const ref = useRef(null);
   const reduceMotion = useReducedMotion();
@@ -98,7 +98,7 @@ const Timeline = () => {
 
   return (
     <section className="bg-base-200">
-      <div className="mx-auto max-w-3xl px-4 sm:px-6">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <motion.p
           variants={reveal}
           initial="hidden"
@@ -109,39 +109,94 @@ const Timeline = () => {
           {story.lead}
         </motion.p>
 
-        <div ref={ref} className="relative mt-8">
-          <span
-            aria-hidden="true"
-            className="absolute inset-y-0 start-[11px] w-0.5 bg-base-300"
-          />
-          <motion.span
-            aria-hidden="true"
-            style={{ scaleY: reduceMotion ? 1 : progress }}
-            className="absolute inset-y-0 start-[11px] w-0.5 origin-top bg-primary"
-          />
+        <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(260px,380px)] lg:gap-12">
+          <div ref={ref} className="relative mt-2 lg:mt-8">
+            <span
+              aria-hidden="true"
+              className="absolute inset-y-0 start-[11px] w-0.5 bg-base-300"
+            />
+            <motion.span
+              aria-hidden="true"
+              style={{ scaleY: reduceMotion ? 1 : progress }}
+              className="absolute inset-y-0 start-[11px] w-0.5 origin-top bg-primary"
+            />
 
-          <ol className="space-y-10 sm:space-y-16">
-            {story.chapters.map((chapter, index) => (
-              <Chapter
-                key={chapter.title}
-                {...chapter}
-                year={index === 0 ? story.year : undefined}
+            <ol className="space-y-10 sm:space-y-16">
+              {story.chapters.map((chapter, index) => (
+                <Chapter
+                  key={chapter.title}
+                  {...chapter}
+                  year={index === 0 ? story.year : undefined}
+                />
+              ))}
+            </ol>
+          </div>
+
+          {story.sideImage && (
+            <motion.aside
+              variants={reveal}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.25 }}
+              className="relative lg:sticky lg:top-28"
+            >
+              <div className="overflow-hidden rounded-box border border-base-300 shadow-2xl shadow-secondary/10">
+                <img
+                  src={story.sideImage}
+                  alt="من أنشطة جمعية وسام"
+                  className="aspect-[4/5] w-full object-cover"
+                />
+              </div>
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute -inset-3 -z-10 rounded-box bg-primary/10 blur-2xl"
               />
-            ))}
-          </ol>
+            </motion.aside>
+          )}
         </div>
       </div>
     </section>
   );
 };
 
-/* Closing quote, revealed one whole word at a time so letters stay joined. */
+/* Closing quote with Crown Prince portrait frame. */
 const Quote = () => (
   <section className="brand-gradient relative overflow-hidden text-white">
     <Sparkle className="start-[8%] top-10 size-8 sm:size-11" />
     <Sparkle className="end-[10%] bottom-12 size-6 sm:size-8" delay={1.4} />
 
     <figure className="container max-w-4xl py-10 text-center sm:py-16">
+      <motion.div
+        variants={reveal}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true }}
+        className="mx-auto mb-8 flex flex-col items-center gap-4"
+      >
+        <span className="relative block size-36 overflow-hidden rounded-full border-4 border-white/25 bg-white/10 shadow-2xl sm:size-44">
+          {story.crownPrinceImage ? (
+            <img
+              src={story.crownPrinceImage}
+              alt={story.quote.portraitLabel}
+              className="size-full object-cover"
+            />
+          ) : (
+            <span
+              className="grid size-full place-items-center bg-gradient-to-b from-white/15 to-white/5
+                text-sm font-bold leading-relaxed text-white/80 sm:text-base"
+              aria-hidden="true"
+            >
+              صورة
+              <br />
+              ولي العهد
+            </span>
+          )}
+        </span>
+        <p className="max-w-md text-sm leading-relaxed text-white/70 sm:text-base">
+          {story.quote.portraitLabel}
+        </p>
+      </motion.div>
+
       <motion.figcaption
         variants={reveal}
         initial="hidden"

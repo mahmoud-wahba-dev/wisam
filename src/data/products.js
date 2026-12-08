@@ -1,19 +1,9 @@
 import kid1 from "@/assets/imgs/kids/kid.webp";
 import kid2 from "@/assets/imgs/kids/kid2.webp";
-import kid3 from "@/assets/imgs/kids/kid3.webp";
 import kid9 from "@/assets/imgs/kids/kid9.webp";
 
-// Placeholder catalogue for the "منتجاتنا" section.
+// Other catalogue items on /products (training bags live in trainingBags.js).
 export const products = [
-  {
-    id: "training-bags-books",
-    title: "الحقائب التدريبية والكتب",
-    description:
-      "حقائب تدريبية مصممة لدعم برامج وسام، تحتوي على مواد تعليمية وكتب قيمية تُثري تجربة المشارك.",
-    // TODO: replace with actual price when confirmed
-    price: "حسب الطلب",
-    image: kid3,
-  },
   {
     id: "family-products",
     title: "منتجات الأسر المنتجة",

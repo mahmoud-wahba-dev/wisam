@@ -1,8 +1,8 @@
-import q1 from "@/assets/files/reports/التقرير_المالي_لجمعية_وسام_لتنمية_الطفل_للربع_الاول_2026.pdf";
-import q2 from "@/assets/files/reports/التقرير_المالي_لجمعية_وسام_للربع_الثاني_2026م.pdf";
-import q3 from "@/assets/files/reports/التقرير_المالي_لجمعية_وسام_للربع_الثالث_2026م.pdf";
+import q1 from "@/assets/files/reports/التقرير المالي لجمعية وسام للربع الأول 2026م.pdf";
+import q2 from "@/assets/files/reports/التقرير المالي لجمعية وسام للربع الثاني 2026م.pdf";
+import q3 from "@/assets/files/reports/التقرير المالي لجمعية وسام للربع الثالث 2026م.pdf";
 
-import profilePdf from "@/assets/files/reports/الملف_التعريفي_لجمعية_وسام_2026م.pdf";
+import profilePdf from "@/assets/files/reports/الملف التعريفي لجمعية وسام 2026م.pdf";
 
 // Association profile. The PDF is ~12 MB (compressed from 69 MB); the original
 // is kept outside the repo (../wissam-originals).
@@ -15,18 +15,20 @@ export const associationProfile = {
   file: profilePdf,
 };
 
-// Quarterly financial reports, newest first.
+// Quarterly financial reports, chronological (Q1 → Q3). In RTL the first card
+// sits on the right. Default viewer selection stays on the newest quarter.
 export const financialReports = {
   title: "التقارير المالية الربعية",
   intro:
     "التقارير المالية لجمعية وسام لعام 2026م، متاحة للاطلاع والتحميل. اختر الربع لعرض التقرير داخل الصفحة.",
+  defaultId: "q3-2026",
   items: [
     {
-      id: "q3-2026",
-      quarter: "الربع الثالث",
+      id: "q1-2026",
+      quarter: "الربع الأول",
       year: "2026م",
       pages: 5,
-      file: q3,
+      file: q1,
     },
     {
       id: "q2-2026",
@@ -36,11 +38,11 @@ export const financialReports = {
       file: q2,
     },
     {
-      id: "q1-2026",
-      quarter: "الربع الأول",
+      id: "q3-2026",
+      quarter: "الربع الثالث",
       year: "2026م",
       pages: 5,
-      file: q1,
+      file: q3,
     },
   ],
 };

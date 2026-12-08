@@ -103,7 +103,9 @@ const Viewer = ({ item }) => (
 );
 
 const QuarterlyFinancialReports = () => {
-  const [activeId, setActiveId] = useState(financialReports.items[0].id);
+  const [activeId, setActiveId] = useState(
+    financialReports.defaultId ?? financialReports.items.at(-1).id,
+  );
   const active = financialReports.items.find((item) => item.id === activeId);
 
   return (

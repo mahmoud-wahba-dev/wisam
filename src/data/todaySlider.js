@@ -1,5 +1,6 @@
 import { programs } from "@/data/programs";
 import { newsItems } from "@/data/news";
+import { cldImage } from "@/lib/cloudinary";
 
 // Content for the "وسام اليوم" coverflow slider on the home page. Items are
 // mapped from the existing sections (يحدث الآن / منجزاتنا / أخبار الجمعية) so
@@ -30,16 +31,17 @@ const program = (id, category, video) => {
   };
 };
 
-// News titles in `news.js` are truncated for cards ("وسام يعلن فوز..."), so the
-// slider supplies a full headline.
 const news = (id, category, title) => {
   const item = newsItems.find((entry) => entry.id === id);
+  const image = item?.cover
+    ? cldImage(item.cover, "cover").src
+    : undefined;
   return {
     id: `news-${item.id}`,
     category,
     title,
     caption: `${title} | ${item.date}`,
-    image: item.image,
+    image,
   };
 };
 
@@ -47,14 +49,14 @@ const news = (id, category, title) => {
 export const todaySliderItems = [
   program("child-saturday", CATEGORY.now),
   program("craft-session", CATEGORY.achievement),
-  news("aseel-alyaqoub", CATEGORY.news, "وسام يعلن فوز أسيل اليقوب بجائزة الفنون"),
+  news("mayadeen-al-ashbal", CATEGORY.news, "ميادين الأشبال"),
   program("wind-energy", CATEGORY.now),
   // Demo clip so the client can see the video flow end to end.
   program("library-workshop", CATEGORY.now, "/videos/hero-bg-loop.mp4"),
   program("idea-lab", CATEGORY.achievement),
-  news("impact-line", CATEGORY.news, "حين يتجاوز الأثر خط النهاية"),
+  news("summer-club", CATEGORY.news, "نادي وسام الصيفي"),
   program("cat-in-a-box", CATEGORY.achievement),
-  news("saudi-national-day", CATEGORY.news, "وسام يحتفي باليوم الوطني السعودي"),
+  news("rawah", CATEGORY.news, "برنامج رواح"),
 ];
 
 export const TODAY_SLIDER_INITIAL_INDEX = 4;

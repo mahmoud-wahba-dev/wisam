@@ -1,5 +1,5 @@
 import { motion, MotionConfig, useReducedMotion } from "motion/react";
-import { Phone } from "lucide-react";
+import { Mail, Phone } from "lucide-react";
 import { executiveDirector as director } from "@/data/about";
 import AboutHero from "./components/AboutHero";
 import MemberAvatar from "./components/MemberAvatar";
@@ -97,6 +97,13 @@ const ExecutiveDirector = () => {
                 للتواصل المباشر
               </h3>
               <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                <ContactCard
+                  href={`mailto:${director.email}`}
+                  icon={Mail}
+                  iconClass="bg-accent/10 text-accent"
+                  label="البريد الإلكتروني"
+                  value={director.email}
+                />
                 <ContactCard
                   href={director.phoneHref}
                   icon={Phone}

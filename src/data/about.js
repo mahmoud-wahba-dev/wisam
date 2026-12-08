@@ -1,13 +1,20 @@
+import bandar from "@/assets/imgs/board/bandar.jpg";
 import omar from "@/assets/imgs/board/omar.jpg";
 import mubarak from "@/assets/imgs/board/mubarak.jpg";
 import ibrahim from "@/assets/imgs/board/ibrahim.jpg";
+import storySide from "@/assets/imgs/story/side.jpg";
 import assemblyMinutesPdf from "@/assets/files/محضر_اجتماع_الجمعية_العمومية_العادية_1.pdf";
 import boardDecision1 from "@/assets/files/قرار اجتماع مجلس الإدارة -ت- 1.pdf";
 import boardDecision2 from "@/assets/files/قرار اجتماع مجلس الإدارة -ت-2.pdf";
 import boardDecision3 from "@/assets/files/قرار اجتماع مجلس الإدارة -ت-3.pdf";
 import boardTopics4 from "@/assets/files/محاور اجتماع مجلس الإدارة -ت-4.pdf";
 import organizationalStructurePdf from "@/assets/files/الهيكل التنظيمي.pdf";
-import { PHONE_DISPLAY, PHONE_HREF, WHATSAPP_HREF } from "@/data/contact";
+import {
+  CONTACT_EMAIL,
+  PHONE_DISPLAY,
+  PHONE_HREF,
+  WHATSAPP_HREF,
+} from "@/data/contact";
 
 // Copy for the "عن وسام" pages, taken from the association's profile and bylaws.
 
@@ -18,6 +25,11 @@ export const story = {
   pillars: ["نغرس قيمًا", "نبني جيلًا", "نصنع أثرًا"],
   lead: "كل حكاية عظيمة تبدأ من فكرة بسيطة",
   year: "2014م",
+  // Side photo beside the timeline. Swap `side.jpg` when a dedicated asset
+  // arrives. Crown Prince portrait: drop `crown-prince.webp` in the same folder
+  // and wire it here when available.
+  sideImage: storySide,
+  crownPrinceImage: null,
   // Read top to bottom, the chapter texts are the full story. Each title is a
   // phrase from that same text.
   chapters: [
@@ -38,6 +50,7 @@ export const story = {
     intro:
       "وحفظ الله ولي العهد صاحب السمو الملكي الأمير محمد بن سلمان آل سعود حين قال:",
     text: "بسواعد أبنائها قامت هذه الدولة",
+    portraitLabel: "ولي العهد الأمير محمد بن سلمان آل سعود حفظه الله",
   },
 };
 
@@ -124,13 +137,14 @@ export const executiveDirector = {
   name: "أ. محمد بن صالح الفوزان",
   role: "المدير التنفيذي",
   bio: "يتولى الإدارة التنفيذية للجمعية وقيادة فرق العمل لتنفيذ البرامج والمبادرات وتحقيق أهداف الجمعية.",
-  photo: null,
+  photo: bandar,
+  email: CONTACT_EMAIL,
   phoneDisplay: PHONE_DISPLAY,
   phoneHref: PHONE_HREF,
   whatsappHref: WHATSAPP_HREF,
 };
 
-// Organizational chart document shown on the organizational structure page.
+// Organizational chart document (PDF kept as optional download).
 export const organizationalStructure = {
   title: "الهيكل التنظيمي",
   description:
@@ -139,11 +153,35 @@ export const organizationalStructure = {
   file: organizationalStructurePdf,
 };
 
+// Live org chart hierarchy — content mirrors the association PDF chart.
+export const organizationalChart = {
+  top: [
+    { id: "assembly", title: "الجمعية العمومية", level: "governance" },
+    { id: "board", title: "مجلس الإدارة", level: "governance" },
+  ],
+  executive: {
+    id: "ceo",
+    title: "المدير التنفيذي",
+    level: "executive",
+  },
+  assistant: {
+    id: "admin-assistant",
+    title: "المساعد الإداري",
+    level: "support",
+  },
+  departments: [
+    { id: "finance-admin", title: "الشؤون المالية والإدارية", tone: "navy" },
+    { id: "programs", title: "البرامج والمشاريع", tone: "teal" },
+    { id: "pr", title: "العلاقات العامة والاتصال", tone: "primary" },
+    { id: "fundraising", title: "تنمية الموارد المالية", tone: "accent" },
+  ],
+};
+
 // `featured` members get the large cards at the top of the page. Replace the
 // files in assets/imgs/board with higher-resolution originals when available; a
 // member without `photo` gets an initial-letter avatar.
 export const boardMembers = [
-  { name: "أ. محمد بن صالح الفوزان", role: "رئيس مجلس الإدارة", photo: null, featured: true },
+  { name: "أ. محمد بن صالح الفوزان", role: "رئيس مجلس الإدارة", photo: bandar, featured: true },
   { name: "عمر بن محمد الخطاف", role: "نائب رئيس مجلس الإدارة", photo: omar, featured: true },
   { name: "مبارك بن فهد الهويشل", role: "عضو مجلس الإدارة", photo: mubarak },
   { name: "إبراهيم بن عبد الله المطلق", role: "عضو مجلس الإدارة", photo: ibrahim },
