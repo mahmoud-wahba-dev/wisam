@@ -94,7 +94,7 @@ const DownloadApp = () => {
   return (
     <section
       id="download-app"
-      className="brand-gradient relative overflow-hidden pb-16 lg:pb-0"
+      className="brand-gradient relative scroll-mt-20 overflow-hidden pt-24 pb-12 lg:pt-28 lg:pb-16"
     >
       {/* Aurora accent — teal bloom behind the top of the handset */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
@@ -126,10 +126,10 @@ const DownloadApp = () => {
             </div>
           </div>
 
-          <div data-aos="fade-left" data-aos-delay="200" className="relative flex justify-center lg:self-end">
+          <div data-aos="fade-left" data-aos-delay="200" className="relative flex justify-center">
             <div
               ref={holderRef}
-              className="relative w-64 sm:w-80 lg:-mb-28 lg:w-[26rem] xl:-mb-36 xl:w-[32rem]"
+              className="relative w-64 sm:w-80 lg:w-[26rem] xl:w-[32rem]"
             >
               <svg
                 viewBox="5 -109 622 1010"

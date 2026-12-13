@@ -38,4 +38,7 @@ export const IMAGE_PRESETS = {
   thumb: { widths: [400, 640, 960], ratio: "4:3" },
   // Full-screen photo viewer.
   full: { widths: [1280, 1920] },
+  // Story timeline photo. The frame is tall, so Cloudinary crops to 4:5 and
+  // keeps the people in view.
+  story: { widths: [480, 760, 960], ratio: "4:5" },
 };

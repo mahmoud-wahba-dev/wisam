@@ -2,7 +2,6 @@ import bandar from "@/assets/imgs/board/bandar.jpg";
 import omar from "@/assets/imgs/board/omar.jpg";
 import mubarak from "@/assets/imgs/board/mubarak.jpg";
 import ibrahim from "@/assets/imgs/board/ibrahim.jpg";
-import storySide from "@/assets/imgs/story/side.jpg";
 import crownPrince from "@/assets/imgs/story/crown-prince.webp";
 import assemblyMinutesPdf from "@/assets/files/محضر_اجتماع_الجمعية_العمومية_العادية_1.pdf";
 import boardDecision1 from "@/assets/files/قرار اجتماع مجلس الإدارة -ت- 1.pdf";
@@ -26,9 +25,15 @@ export const story = {
   pillars: ["نغرس قيمًا", "نبني جيلًا", "نصنع أثرًا"],
   lead: "كل حكاية عظيمة تبدأ من فكرة بسيطة",
   year: "2014م",
-  // Side photo beside the timeline. Swap `side.jpg` when a dedicated asset
-  // arrives. Crown Prince portrait lives in `story/crown-prince.webp`.
-  sideImage: storySide,
+  // Qader celebration photo (2400×1600). Cloudinary crops it to the tall
+  // timeline frame. The previous local photo stays in `story/side.jpg`.
+  sidePhoto: {
+    id: "0E1A1305",
+    version: 1796309398,
+    width: 2400,
+    height: 1600,
+  },
+  sideImageAlt: "مشاركو برنامج قادر القيمي يحتفلون بشهاداتهم",
   crownPrinceImage: crownPrince,
   // Read top to bottom, the chapter texts are the full story. Each title is a
   // phrase from that same text.
@@ -47,6 +52,9 @@ export const story = {
     },
   ],
   quote: {
+    name: "ولي العهد الأمير محمد بن سلمان آل سعود",
+    honorific: "حفظه الله",
+    roles: ["ولي العهد", "رئيس مجلس الوزراء"],
     intro:
       "وحفظ الله ولي العهد صاحب السمو الملكي الأمير محمد بن سلمان آل سعود حين قال:",
     text: "بسواعد أبنائها قامت هذه الدولة",

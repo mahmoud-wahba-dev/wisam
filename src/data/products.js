@@ -2,7 +2,9 @@ import kid1 from "@/assets/imgs/kids/kid.webp";
 import kid2 from "@/assets/imgs/kids/kid2.webp";
 import kid9 from "@/assets/imgs/kids/kid9.webp";
 
-// Other catalogue items on /products (training bags live in trainingBags.js).
+// Parked catalogue for «منتجات أخرى» on /products. The section is commented
+// out in Products.jsx; keep this data and the image imports for later reuse.
+// Training bags live in trainingBags.js.
 export const products = [
   {
     id: "family-products",

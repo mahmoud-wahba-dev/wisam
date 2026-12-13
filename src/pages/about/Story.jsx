@@ -7,9 +7,12 @@ import {
   useSpring,
 } from "motion/react";
 import { story } from "@/data/about";
+import { cldImage } from "@/lib/cloudinary";
 import AboutHero from "./components/AboutHero";
 import Sparkle from "./components/Sparkle";
 import { EASE, reveal, stagger } from "./components/motion";
+
+const sidePhoto = story.sidePhoto ? cldImage(story.sidePhoto, "story") : null;
 
 /* The three values, joined by a line that draws from the start edge. */
 const Pillars = () => (
@@ -132,7 +135,7 @@ const Timeline = () => {
             </ol>
           </div>
 
-          {story.sideImage && (
+          {sidePhoto && (
             <motion.aside
               variants={reveal}
               initial="hidden"
@@ -142,8 +145,11 @@ const Timeline = () => {
             >
               <div className="overflow-hidden rounded-box border border-base-300 shadow-2xl shadow-secondary/10">
                 <img
-                  src={story.sideImage}
-                  alt="من أنشطة جمعية وسام"
+                  {...sidePhoto}
+                  sizes="(min-width: 1024px) 380px, calc(100vw - 2rem)"
+                  alt={story.sideImageAlt}
+                  loading="lazy"
+                  decoding="async"
                   className="aspect-[4/5] w-full object-cover"
                 />
               </div>
@@ -159,72 +165,106 @@ const Timeline = () => {
   );
 };
 
-/* Closing quote with Crown Prince portrait frame. */
+/* Closing tribute: full portrait, name, and the Crown Prince's words. */
 const Quote = () => (
   <section className="brand-gradient relative overflow-hidden text-white">
     <Sparkle className="start-[8%] top-10 size-8 sm:size-11" />
     <Sparkle className="end-[10%] bottom-12 size-6 sm:size-8" delay={1.4} />
 
-    <figure className="container max-w-4xl py-10 text-center sm:py-16">
+    <figure className="container grid max-w-6xl items-center gap-10 py-14 sm:py-20 lg:grid-cols-[minmax(16rem,22rem)_minmax(0,1fr)] lg:gap-16">
       <motion.div
         variants={reveal}
         initial="hidden"
         whileInView="visible"
-        viewport={{ once: true }}
-        className="mx-auto mb-8 flex flex-col items-center gap-4"
+        viewport={{ once: true, amount: 0.3 }}
+        className="relative mx-auto w-full max-w-xs sm:max-w-sm"
       >
-        <span className="relative block size-36 overflow-hidden rounded-full border-4 border-white/25 bg-white/10 shadow-2xl sm:size-44">
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute -inset-5 rounded-box bg-primary/25 blur-2xl"
+        />
+        <div className="relative overflow-hidden rounded-box border border-primary/40 bg-secondary shadow-2xl shadow-secondary/40">
           {story.crownPrinceImage ? (
             <img
               src={story.crownPrinceImage}
               alt={story.quote.portraitLabel}
-              className="size-full object-cover"
+              width={960}
+              height={1200}
+              className="aspect-[4/5] w-full object-cover object-[center_12%]"
             />
           ) : (
             <span
-              className="grid size-full place-items-center bg-gradient-to-b from-white/15 to-white/5
-                text-sm font-bold leading-relaxed text-white/80 sm:text-base"
+              className="grid aspect-[4/5] place-items-center bg-white/5 text-base font-bold text-white/80"
               aria-hidden="true"
             >
-              صورة
-              <br />
-              ولي العهد
+              صورة ولي العهد
             </span>
           )}
-        </span>
-        <p className="max-w-md text-sm leading-relaxed text-white/70 sm:text-base">
-          {story.quote.portraitLabel}
-        </p>
+        </div>
       </motion.div>
 
-      <motion.figcaption
-        variants={reveal}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true }}
-        className="mx-auto max-w-2xl text-base leading-loose text-white/75 sm:text-lg"
-      >
-        {story.quote.intro}
-      </motion.figcaption>
+      <div className="text-center lg:text-start">
+        <motion.h2
+          variants={reveal}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
+          className="text-3xl font-bold leading-snug text-amber-light sm:text-4xl lg:text-5xl lg:leading-snug"
+        >
+          {story.quote.name}
+        </motion.h2>
+        <motion.p
+          variants={reveal}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
+          className="mt-3 text-xl font-bold text-white sm:text-2xl"
+        >
+          {story.quote.honorific}
+        </motion.p>
+        <motion.p
+          variants={reveal}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
+          className="mt-4 text-base text-white/85 sm:text-lg"
+        >
+          {story.quote.roles.join(" · ")}
+        </motion.p>
 
-      <motion.blockquote
-        variants={stagger(0.16, 0.3)}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, amount: 0.6 }}
-        className="mt-8 text-3xl font-bold leading-relaxed text-amber-light sm:text-5xl sm:leading-relaxed"
-      >
-        <span aria-hidden="true">«</span>
-        {story.quote.text.split(" ").map((word, index) => (
-          <span key={`${word}-${index}`}>
-            {index > 0 && " "}
-            <motion.span variants={reveal} className="inline-block">
-              {word}
-            </motion.span>
+        <motion.figcaption
+          variants={reveal}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
+          className="mx-auto mt-8 max-w-2xl text-base leading-loose text-white/80 sm:text-lg lg:mx-0"
+        >
+          {story.quote.intro}
+        </motion.figcaption>
+
+        <motion.blockquote
+          variants={stagger(0.16, 0.3)}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.5 }}
+          className="mt-6 text-3xl font-bold leading-relaxed text-white sm:text-4xl sm:leading-relaxed lg:text-5xl"
+        >
+          <span aria-hidden="true" className="text-amber-light">
+            «
           </span>
-        ))}
-        <span aria-hidden="true">»</span>
-      </motion.blockquote>
+          {story.quote.text.split(" ").map((word, index) => (
+            <span key={`${word}-${index}`}>
+              {index > 0 && " "}
+              <motion.span variants={reveal} className="inline-block">
+                {word}
+              </motion.span>
+            </span>
+          ))}
+          <span aria-hidden="true" className="text-amber-light">
+            »
+          </span>
+        </motion.blockquote>
+      </div>
     </figure>
   </section>
 );

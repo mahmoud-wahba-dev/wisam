@@ -1,9 +1,10 @@
 import SectionPage from "@/pages/section/SectionPage";
-import { products } from "@/data/products";
+// Parked with «منتجات أخرى». Data and images stay in src/data/products.js.
+// import { products } from "@/data/products";
 import { trainingBags, trainingBagsIntro } from "@/data/trainingBags";
 import { cldImage } from "@/lib/cloudinary";
 import { CardBody, CardContainer, CardItem } from "@/componets/ui/3d-card";
-import { ProductPrice } from "@/componets/ui/ProductPrice";
+// import { ProductPrice } from "@/componets/ui/ProductPrice";
 
 const BagCard = ({ bag }) => {
   const cover = bag.cover ? cldImage(bag.cover, "cover") : null;
@@ -84,6 +85,10 @@ const Products = () => {
         </div>
       </section>
 
+      {/*
+        «منتجات أخرى» is hidden for now. The catalogue, copy, and images stay in
+        src/data/products.js (kid.webp, kid2.webp, kid9.webp) so this block can
+        come back later without rebuilding the cards.
       {products.length > 0 && (
         <section className="mt-16">
           <h2 className="text-2xl font-extrabold text-white sm:text-3xl">
@@ -119,6 +124,7 @@ const Products = () => {
           </div>
         </section>
       )}
+      */}
     </SectionPage>
   );
 };

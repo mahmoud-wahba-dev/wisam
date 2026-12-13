@@ -2,46 +2,9 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
 import { Swiper, SwiperSlide } from "swiper/react";
 
-import kid1 from "@/assets/imgs/kids/kid.webp";
-import kid2 from "@/assets/imgs/kids/kid2.webp";
-import kid3 from "@/assets/imgs/kids/kid3.webp";
-import kid4 from "@/assets/imgs/kids/kid4.webp";
-import kid5 from "@/assets/imgs/kids/kid5.webp";
 import { HERO_POSTER, HERO_VIDEO } from "@/data/heroVideo";
+import { HERO_PROGRAMS_CTA, heroSlides as slides } from "@/data/heroSlides";
 import { CardBody, CardContainer, CardItem } from "@/componets/ui/3d-card";
-
-const slides = [
-  {
-    title: "تعرّف علينا",
-    to: "/about-wisam/story",
-    image: kid1,
-    overlay: "from-secondary/95 via-secondary/35",
-  },
-  {
-    title: "الحوكمة والشفافية",
-    to: "/governance/legal-documents",
-    image: kid2,
-    overlay: "from-info/90 via-info/35",
-  },
-  {
-    title: "تقاريرنا",
-    to: "/reports/profile",
-    image: kid3,
-    overlay: "from-accent/90 via-accent/35",
-  },
-  {
-    title: "المركز الإعلامي",
-    to: "/media-center/news",
-    image: kid4,
-    overlay: "from-secondary/85 via-secondary/30",
-  },
-  {
-    title: "انضم إلينا",
-    to: "/memberships",
-    image: kid5,
-    overlay: "from-secondary/95 via-secondary/35",
-  },
-];
 
 const SearchIcon = () => (
   <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
@@ -200,10 +163,10 @@ const Hero = () => {
 
             <div data-aos="fade-up" data-aos-delay="300" className="mt-6">
               <Link
-                to="/programs"
+                to={HERO_PROGRAMS_CTA.to}
                 className="btn btn-primary h-14 rounded-full px-7 text-base font-bold"
               >
-                اكتشف البرامج
+                {HERO_PROGRAMS_CTA.label}
                 <ArrowIcon direction="left" />
               </Link>
             </div>
