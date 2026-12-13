@@ -1,7 +1,6 @@
 import {
   BookOpen,
   Bus,
-  HandCoins,
   HandHeart,
   Medal,
   MoonStar,
@@ -56,16 +55,7 @@ export const programs = [
     ],
     fallbackImage: kid6,
   },
-  { slug: "ajyal", name: "ملتقى أجيال (الابتدائية العليا)", icon: Users },
-  { slug: "nujaba", name: "برنامج نجباء", icon: Star },
-  {
-    slug: "specialized",
-    name: "البرامج التخصصية (غوص / صناعة العطور)",
-    icon: Waves,
-  },
-  { slug: "mulhimoun", name: "برنامج ملهمون – نادي القراءة", icon: BookOpen },
   { slug: "champions-league", name: "دوري أبطال وسام الرياضي", icon: Trophy },
-  { slug: "mubadir", name: "برنامج مبادر الرمضاني", icon: HandHeart },
   {
     slug: "durub",
     name: "رحلة دروب – سفرية اليوم الواحد",
@@ -96,7 +86,6 @@ export const programs = [
     fallbackImage: kid1,
   },
   { slug: "ramadan-club", name: "نادي وسام الرمضاني", icon: MoonStar },
-  { slug: "rawaj", name: "برنامج رواج للصناديق العائلية", icon: HandCoins },
   {
     slug: "rawah",
     name: "برنامج رواح القيمي الترويحي",
@@ -107,6 +96,15 @@ export const programs = [
     ],
     fallbackImage: kid9,
   },
+  { slug: "mubadir", name: "برنامج مبادر الرمضاني", icon: HandHeart },
+  { slug: "ajyal", name: "ملتقى أجيال (الابتدائية العليا)", icon: Users },
+  { slug: "nujaba", name: "برنامج نجباء", icon: Star },
+  {
+    slug: "specialized",
+    name: "البرامج التخصصية (غوص / صناعة العطور)",
+    icon: Waves,
+  },
+  { slug: "mulhimoun", name: "برنامج ملهمون – نادي القراءة", icon: BookOpen },
 ];
 
 export const programPath = (program) => `${OUR_PROGRAMS_PATH}/${program.slug}`;

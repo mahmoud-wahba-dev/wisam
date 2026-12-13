@@ -1,4 +1,5 @@
 import bandar from "@/assets/imgs/board/bandar.jpg";
+import mohamedElfawzan from "@/assets/imgs/board/mohamed-elfawzan.jpg";
 import omar from "@/assets/imgs/board/omar.jpg";
 import mubarak from "@/assets/imgs/board/mubarak.jpg";
 import ibrahim from "@/assets/imgs/board/ibrahim.jpg";
@@ -10,7 +11,6 @@ import boardDecision3 from "@/assets/files/قرار اجتماع مجلس الإ
 import boardTopics4 from "@/assets/files/محاور اجتماع مجلس الإدارة -ت-4.pdf";
 import organizationalStructurePdf from "@/assets/files/الهيكل التنظيمي.pdf";
 import {
-  CONTACT_EMAIL,
   PHONE_DISPLAY,
   PHONE_HREF,
   WHATSAPP_HREF,
@@ -145,8 +145,8 @@ export const executiveDirector = {
   name: "محمد بن صالح الفوزان",
   role: "المدير التنفيذي",
   bio: "يتولى الإدارة التنفيذية للجمعية وقيادة فرق العمل لتنفيذ البرامج والمبادرات وتحقيق أهداف الجمعية.",
-  // Photo omitted until the association supplies the director's portrait.
-  email: CONTACT_EMAIL,
+  photo: mohamedElfawzan,
+  email: "11abomalek@gmail.com",
   phoneDisplay: PHONE_DISPLAY,
   phoneHref: PHONE_HREF,
   whatsappHref: WHATSAPP_HREF,

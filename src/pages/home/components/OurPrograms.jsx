@@ -84,7 +84,7 @@ const Panel = ({ program, index, active, onActivate }) => {
           <span className="grid size-10 shrink-0 place-items-center rounded-full border border-white/60 text-sm font-bold">
             {String(index + 1).padStart(2, "0")}
           </span>
-          <span className="text-start text-lg font-bold leading-snug lg:text-center lg:[writing-mode:vertical-rl]">
+          <span className="text-start text-lg font-bold leading-snug lg:text-center lg:[writing-mode:sideways-lr]">
             {program.name}
           </span>
         </button>
