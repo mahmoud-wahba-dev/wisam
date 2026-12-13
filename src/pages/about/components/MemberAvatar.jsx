@@ -43,7 +43,7 @@ const MemberAvatar = ({ name, photo, delay = 0, className }) => {
               group-hover:scale-[1.13] motion-reduce:transition-none"
           />
         ) : (
-          <span className="text-4xl font-bold text-accent">{name.charAt(0)}</span>
+          <span className="text-6xl font-bold text-accent sm:text-7xl">{name.charAt(0)}</span>
         )}
       </span>
     </span>

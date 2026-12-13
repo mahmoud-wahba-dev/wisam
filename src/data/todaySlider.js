@@ -53,9 +53,8 @@ export const todaySliderItems = [
   program("wind-energy", CATEGORY.now),
   // Demo clip so the client can see the video flow end to end.
   program("library-workshop", CATEGORY.now, "/videos/hero-bg-loop.mp4"),
-  program("idea-lab", CATEGORY.achievement),
-  news("summer-club", CATEGORY.news, "نادي وسام الصيفي"),
   program("cat-in-a-box", CATEGORY.achievement),
+  news("summer-club", CATEGORY.news, "نادي وسام الصيفي"),
   news("rawah", CATEGORY.news, "برنامج رواح"),
 ];
 

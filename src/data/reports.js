@@ -1,6 +1,6 @@
-import q1 from "@/assets/files/reports/التقرير المالي لجمعية وسام للربع الأول 2026م.pdf";
-import q2 from "@/assets/files/reports/التقرير المالي لجمعية وسام للربع الثاني 2026م.pdf";
-import q3 from "@/assets/files/reports/التقرير المالي لجمعية وسام للربع الثالث 2026م.pdf";
+import q1 from "@/assets/files/reports/q1-2026.pdf";
+import q2 from "@/assets/files/reports/q2-2026.pdf";
+import q3 from "@/assets/files/reports/q3-2026.pdf";
 
 import profilePdf from "@/assets/files/reports/الملف التعريفي لجمعية وسام 2026م.pdf";
 

@@ -114,7 +114,7 @@ const About = ({ program }) => (
     ) : (
       <p className="mt-6 flex items-center gap-3 rounded-box bg-base-100 p-4 text-sm leading-relaxed text-secondary/70">
         <Clock className="size-5 shrink-0 text-accent" aria-hidden="true" />
-        سيتم إضافة وصف البرنامج وصوره قريباً.
+        سيتم إضافة وصف البرنامج قريباً.
       </p>
     )}
   </motion.div>

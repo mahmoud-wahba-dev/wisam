@@ -4,7 +4,7 @@ import { cldImage } from "@/lib/cloudinary";
 import { CardBody, CardContainer, CardItem } from "@/componets/ui/3d-card";
 
 const OurProducts = () => {
-  const preview = trainingBags.slice(0, 2);
+  const preview = trainingBags.slice(0, 4);
 
   return (
     <section className="bg-accent py-16">
@@ -21,7 +21,7 @@ const OurProducts = () => {
         <div
           data-aos="zoom-in-up"
           data-aos-delay="150"
-          className="grid max-w-2xl gap-6 sm:grid-cols-2"
+          className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4"
         >
           {preview.map((bag) => {
             const cover = bag.cover ? cldImage(bag.cover, "cover") : null;

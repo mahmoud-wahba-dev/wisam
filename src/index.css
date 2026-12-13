@@ -305,13 +305,12 @@
 /* ==========================================================================
    Buttons — optical vertical centring
    FF Shamel's line box splits 15/11 (ascent/descent) at 14px, so labels sit
-   about 3px above the optical centre. Text-only buttons get a small top
-   padding to nudge the label down; icon buttons are excluded so their glyphs
-   stay centred.
+   about 3px above the optical centre. Text and icon+label buttons get a small
+   top padding to nudge the label down. Icon-only buttons stay untouched.
    ========================================================================== */
 
 @layer utilities {
-  .btn:not(:has(svg)):not(:has(img)) {
+  .btn:not(.btn-square):not(.btn-circle) {
     padding-top: 0.4em;
   }
 }

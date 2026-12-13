@@ -59,7 +59,7 @@ export const assemblyMembers = [
   "محمد أحمد محمد الحمدان",
   "مبارك فهد مبارك الهويشل",
   "عبدالله محمد بن علي الرسي",
-  "محمد بن صالح الفوزان",
+  "بندر بن عايد الرقاص",
   "عاصم عبدالله عبدالعزيز الغيث",
   "إبراهيم عبدالله بن عبدالعزيز المطلق",
   "عبدالملك حمد محمد الشثري",
@@ -134,10 +134,10 @@ export const boardMinutes = [
 // Photo/name supplied by the association. TODO: add the director's direct
 // phone number; it currently falls back to the main line.
 export const executiveDirector = {
-  name: "أ. محمد بن صالح الفوزان",
+  name: "محمد بن صالح الفوزان",
   role: "المدير التنفيذي",
   bio: "يتولى الإدارة التنفيذية للجمعية وقيادة فرق العمل لتنفيذ البرامج والمبادرات وتحقيق أهداف الجمعية.",
-  photo: bandar,
+  // Photo omitted until the association supplies the director's portrait.
   email: CONTACT_EMAIL,
   phoneDisplay: PHONE_DISPLAY,
   phoneHref: PHONE_HREF,
@@ -181,7 +181,7 @@ export const organizationalChart = {
 // files in assets/imgs/board with higher-resolution originals when available; a
 // member without `photo` gets an initial-letter avatar.
 export const boardMembers = [
-  { name: "أ. محمد بن صالح الفوزان", role: "رئيس مجلس الإدارة", photo: bandar, featured: true },
+  { name: "بندر بن عايد الرقاص", role: "رئيس مجلس الإدارة", photo: bandar, featured: true },
   { name: "عمر بن محمد الخطاف", role: "نائب رئيس مجلس الإدارة", photo: omar, featured: true },
   { name: "مبارك بن فهد الهويشل", role: "عضو مجلس الإدارة", photo: mubarak },
   { name: "إبراهيم بن عبد الله المطلق", role: "عضو مجلس الإدارة", photo: ibrahim },

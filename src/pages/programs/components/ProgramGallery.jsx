@@ -32,7 +32,7 @@ const ProgramGallery = ({ program }) => {
   const [showAll, setShowAll] = useState(false);
   const photos = result?.photos ?? [];
 
-  // A program without a description already says its photos are coming.
+  // Hide the block only when there is nothing to show yet.
   if (!program.description && photos.length === 0) return null;
 
   const visible = showAll ? photos : photos.slice(0, PREVIEW);

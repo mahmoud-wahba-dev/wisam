@@ -43,6 +43,8 @@ const FOLDERS = {
   "wissam/صور نادي وسام الصيفي": "summer-club",
   "wissam/صور برنامج رواح": "rawah",
   "wissam/صور دروب مملكتي": "durub",
+  "wissam/news/dawry-abtal-wissam": "champions-league",
+  "wissam/news/nady-wissam-elramadany": "ramadan-club",
 };
 
 const toPhoto = (r) => ({
@@ -73,7 +75,14 @@ async function fetchByFolder(folder) {
 console.log("Fetching from Cloudinary…");
 
 const covers = {};
-const byTag = { qader: [], "summer-club": [], rawah: [], durub: [] };
+const byTag = {
+  qader: [],
+  "summer-club": [],
+  rawah: [],
+  durub: [],
+  "champions-league": [],
+  "ramadan-club": [],
+};
 
 for (const [folder, slug] of Object.entries(FOLDERS)) {
   let resources;

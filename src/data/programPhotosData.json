@@ -23,6 +23,18 @@
       "version": 1796309574,
       "width": 2400,
       "height": 1600
+    },
+    "champions-league": {
+      "id": "photo_2026-12-08_05-02-07_jpg",
+      "version": 1796700103,
+      "width": 1600,
+      "height": 857
+    },
+    "ramadan-club": {
+      "id": "photo_2026-12-08_04-57-18_jpg",
+      "version": 1796700093,
+      "width": 1280,
+      "height": 710
     }
   },
   "byTag": {
@@ -710,6 +722,76 @@
         "version": 1796309690,
         "width": 2400,
         "height": 1600
+      }
+    ],
+    "champions-league": [
+      {
+        "id": "photo_2026-12-08_05-02-07_jpg",
+        "version": 1796700103,
+        "width": 1600,
+        "height": 857
+      },
+      {
+        "id": "photo_2026-12-08_05-02-12_jpg",
+        "version": 1796700105,
+        "width": 1600,
+        "height": 868
+      },
+      {
+        "id": "photo_2026-12-08_05-02-16_jpg",
+        "version": 1796700106,
+        "width": 1600,
+        "height": 897
+      },
+      {
+        "id": "photo_2026-12-08_05-02-20_jpg",
+        "version": 1796700107,
+        "width": 1600,
+        "height": 849
+      },
+      {
+        "id": "photo_2026-12-08_05-02-24_jpg",
+        "version": 1796700109,
+        "width": 1203,
+        "height": 825
+      }
+    ],
+    "ramadan-club": [
+      {
+        "id": "photo_2026-12-08_04-57-18_jpg",
+        "version": 1796700093,
+        "width": 1280,
+        "height": 710
+      },
+      {
+        "id": "photo_2026-12-08_04-57-24_jpg",
+        "version": 1796700094,
+        "width": 1280,
+        "height": 851
+      },
+      {
+        "id": "photo_2026-12-08_04-57-28_jpg",
+        "version": 1796700095,
+        "width": 1280,
+        "height": 851
+      },
+      {
+        "id": "photo_2026-12-08_04-57-31_jpg",
+        "version": 1796700097,
+        "width": 1280,
+        "height": 851
+      },
+      {
+        "id": "photo_2026-12-08_05-04-39_jpg",
+        "version": 1796700098,
+        "width": 1280,
+        "height": 851
+      },
+      {
+        "id": "photo_2026-12-08_05-04-44_jpg",
+        "version": 1796700099,
+        "width": 1280,
+        "height": 851
       }
     ]
   }

@@ -1,5 +1,4 @@
 import kid1 from "@/assets/imgs/kids/kid.webp";
-import kid2 from "@/assets/imgs/kids/kid2.webp";
 import kid6 from "@/assets/imgs/kids/kid6.webp";
 import kid7 from "@/assets/imgs/kids/kid7.webp";
 import kid8 from "@/assets/imgs/kids/kid8.webp";
@@ -72,18 +71,5 @@ export const programs = [
     moreTimes: 5,
     description:
       "ورشة تمكّن المشاركين من إتقان حرفة بسيطة باستخدام خامات صديقة للبيئة، مع هدية من إنتاجهم في نهاية الجلسة.",
-  },
-  {
-    id: "idea-lab",
-    quarter: 3,
-    title: "مختبر الأفكار",
-    image: kid2,
-    tags: [{ label: "نشاط", tone: "cool" }],
-    date: "15 نوفمبر 2026",
-    age: "+9 سنوات",
-    location: "مختبر الأفكار",
-    moreTimes: 6,
-    description:
-      "مساحة مفتوحة للتفكير التصميمي، يحوّل فيها المشاركون فكرة بسيطة إلى نموذج أولي عبر خطوات عملية في التخطيط والتنفيذ والعرض.",
   },
 ];
