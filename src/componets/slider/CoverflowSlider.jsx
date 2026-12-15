@@ -30,7 +30,7 @@ const NavButton =({ label, onClick, disabled, dark, children }) => (
  * Coverflow carousel: the centred card is large, neighbours tilt back.
  * Clicking a side card centres it; clicking the centred card calls `onPlay`.
  *
- * @param {object[]} props.items        { id, title, caption, image }
+ * @param {object[]} props.items        { id, title, caption, image, category?, badge? }
  * @param {number}   props.initialIndex slide centred on first render
  * @param {boolean}  props.dark         dark (teal) or light colouring
  * @param {(item) => void} props.onPlay open the media for an item
@@ -117,9 +117,16 @@ const CoverflowSlider = ({
                     aria-hidden="true"
                     className="absolute inset-0 bg-linear-to-t from-secondary/60 via-transparent to-transparent"
                   />
-                  <span className="absolute top-3 end-3 rounded-full bg-primary px-3 py-1 text-xs font-bold text-primary-content">
-                    {item.category}
-                  </span>
+                  {item.category && (
+                    <span className="absolute top-3 end-3 rounded-full bg-primary px-3 py-1 text-xs font-bold text-primary-content">
+                      {item.category}
+                    </span>
+                  )}
+                  {item.badge && (
+                    <span className="absolute top-3 start-3 rounded-full border border-white/30 bg-black/45 px-3 py-1 text-xs font-bold text-white backdrop-blur-md">
+                      {item.badge}
+                    </span>
+                  )}
                   <span
                     aria-hidden="true"
                     className={cn(

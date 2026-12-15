@@ -16,6 +16,9 @@ export const YOUTUBE_CHANNEL_URL = socialLinks.find((link) => link.id === "youtu
 export const YOUTUBE_CHANNEL_LABEL = "زيارة قناتنا على يوتيوب";
 export const YOUTUBE_WATCH_LABEL = "مشاهدة على يوتيوب";
 
+// Type label shown on every card and in the player.
+export const VIDEO_KIND_LABEL = { short: "شورتس", video: "فيديو" };
+
 // Gregorian calendar with Latin digits, e.g. "ديسمبر 2026" (plain "ar-SA"
 // would default to the Hijri calendar).
 const monthYear = new Intl.DateTimeFormat("ar-u-ca-gregory-nu-latn", {
@@ -30,11 +33,8 @@ export const todaySliderItems = youtubeVideos.map((video) => ({
   title: video.title,
   caption: video.title,
   image: video.thumb,
-  category: video.publishedAt
-    ? monthYear.format(new Date(video.publishedAt))
-    : video.short
-      ? "فيديو قصير"
-      : "فيديو",
+  badge: video.short ? VIDEO_KIND_LABEL.short : VIDEO_KIND_LABEL.video,
+  category: video.publishedAt ? monthYear.format(new Date(video.publishedAt)) : "",
 }));
 
 // Start a little in, so the newest videos sit near the centre with cards on
