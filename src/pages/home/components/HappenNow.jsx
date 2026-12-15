@@ -5,6 +5,7 @@ import {
   Cat,
   Palette,
   Sparkles,
+  Star,
   Wind,
 } from "lucide-react";
 import { programs } from "@/data/programs";
@@ -56,9 +57,27 @@ const HappenNow = () => {
   const active = items.find((item) => item.id === activeId) ?? items[0] ?? null;
   const fallbackImage = items[0]?.image ?? programs[0]?.image;
 
+  const activeIndex = QUARTERS.findIndex(({ id }) => id === activeQuarter);
+
   const selectQuarter = (id) => {
     setActiveQuarter(id);
     setActiveId(null);
+  };
+
+  // RTL: ArrowLeft moves forward along the timeline, ArrowRight moves back.
+  const onTabKeyDown = (event) => {
+    const last = QUARTERS.length - 1;
+    const next = {
+      ArrowLeft: Math.min(activeIndex + 1, last),
+      ArrowRight: Math.max(activeIndex - 1, 0),
+      Home: 0,
+      End: last,
+    }[event.key];
+    if (next === undefined) return;
+    event.preventDefault();
+    const { id } = QUARTERS[next];
+    selectQuarter(id);
+    document.getElementById(`quarter-tab-${id}`)?.focus();
   };
 
   const activate = (id) => setActiveId(id);
@@ -116,33 +135,101 @@ const HappenNow = () => {
             منجزاتنا
           </motion.h2>
 
-          <div
-            role="tablist"
-            aria-label="فترات المنجزات"
-            className="mb-6 flex max-w-full gap-2 overflow-x-auto"
-          >
-            {QUARTERS.map(({ id, label }) => {
-              const isActive = id === activeQuarter;
-              return (
-                <button
-                  key={id}
-                  type="button"
-                  role="tab"
-                  id={`quarter-tab-${id}`}
-                  aria-selected={isActive}
-                  aria-controls="quarter-panel"
-                  onClick={() => selectQuarter(id)}
-                  className={cn(
-                    "shrink-0 rounded-full px-4 py-2 text-sm font-bold whitespace-nowrap transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white motion-reduce:transition-none",
-                    isActive
-                      ? "bg-primary text-primary-content"
-                      : "bg-white/10 text-white hover:bg-white/20",
-                  )}
-                >
-                  {label}
-                </button>
-              );
-            })}
+          <div className="relative mb-8 max-w-[30rem]">
+            {/* Bead track runs between the first and last bead centres; it fills from the start (right in RTL). */}
+            <div
+              aria-hidden="true"
+              className="absolute inset-x-[12.5%] top-[31px] h-4 -translate-y-1/2 rounded-full border-2 border-white/35 bg-secondary/80"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute start-[12.5%] top-[31px] h-4 -translate-y-1/2 rounded-full bg-primary transition-[width] duration-500 ease-out motion-reduce:transition-none"
+              style={{ width: `${(activeIndex / (QUARTERS.length - 1)) * 75}%` }}
+            />
+            <div
+              aria-hidden="true"
+              className="absolute inset-x-[12.5%] top-[31px] -translate-y-1/2 border-t-[3px] border-dotted border-secondary/55"
+            />
+
+            <div
+              role="tablist"
+              aria-label="المسار الزمني للمنجزات"
+              onKeyDown={onTabKeyDown}
+              className="relative grid grid-cols-4"
+            >
+              {QUARTERS.map(({ id, label }, index) => {
+                const isActive = id === activeQuarter;
+                const isPast = index < activeIndex;
+                return (
+                  <button
+                    key={id}
+                    type="button"
+                    role="tab"
+                    id={`quarter-tab-${id}`}
+                    aria-selected={isActive}
+                    aria-controls="quarter-panel"
+                    tabIndex={isActive ? 0 : -1}
+                    onClick={() => selectQuarter(id)}
+                    className="group flex flex-col items-center gap-2 rounded-box px-1 pb-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                  >
+                    <span className="grid h-[62px] place-items-center">
+                      <span
+                        className={cn(
+                          "grid place-items-center rounded-full text-xs font-extrabold tabular-nums transition-all duration-300 ease-out motion-reduce:transition-none",
+                          isActive
+                            ? "size-[54px] border-4 border-white bg-primary text-secondary shadow-lg shadow-primary/40"
+                            : isPast
+                              ? cn(
+                                  "size-[30px] border-[3px] border-white/90",
+                                  index % 2 === 0
+                                    ? "bg-primary text-secondary"
+                                    : "bg-accent text-white",
+                                )
+                              : "size-[30px] border-[3px] border-white/40 bg-secondary text-white/85 group-hover:scale-110 group-hover:border-white",
+                        )}
+                      >
+                        {isActive ? (
+                          <motion.span
+                            key={id}
+                            aria-hidden="true"
+                            initial={
+                              reduceMotion ? false : { scale: 0, rotate: -72 }
+                            }
+                            animate={{ scale: 1, rotate: 0 }}
+                            transition={{
+                              type: "spring",
+                              stiffness: 420,
+                              damping: 18,
+                            }}
+                            className="grid place-items-center"
+                          >
+                            <Star
+                              className="size-6 fill-secondary text-secondary"
+                              strokeWidth={1.5}
+                            />
+                          </motion.span>
+                        ) : (
+                          // Trim the Arabic font's tall line box so the digit sits at the true optical centre.
+                          <span className="block leading-none [text-box:trim-both_cap_alphabetic]">
+                            {id}
+                          </span>
+                        )}
+                      </span>
+                    </span>
+                    <span
+                      className={cn(
+                        "text-xs font-bold whitespace-nowrap transition-colors duration-300 motion-reduce:transition-none sm:text-sm",
+                        isActive
+                          ? "text-primary"
+                          : "text-white/70 group-hover:text-white",
+                      )}
+                    >
+                      {label}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
           </div>
 
           <div
