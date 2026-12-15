@@ -40,7 +40,7 @@ export const navSections = [
             slug: "minutes",
             page: "board-minutes",
           },
-          { label: "القرارات", slug: "resolutions" },
+          // { label: "القرارات", slug: "resolutions" },
         ],
       },
       {
@@ -48,7 +48,7 @@ export const navSections = [
         slug: "executive-director",
         page: "executive-director",
       },
-      { label: "التوجه الاستراتيجي", slug: "strategic-dir" },
+      // { label: "التوجه الاستراتيجي", slug: "strategic-dir" },
       {
         label: "الهيكل التنظيمي",
         slug: "organizational-structure",
@@ -67,6 +67,14 @@ export const navSections = [
       { label: "الاستثمار", slug: "committees" },
       { label: "القوائم المالية", slug: "financial-statements" },
       { label: "المحاضر والتوصيات", slug: "minutes-and-recommendations" },
+      {
+        label: "قياس الرضا",
+        slug: "satisfaction",
+        children: [
+          { label: "قياس رضا المستفيدين", slug: "beneficiaries", page: "beneficiary-satisfaction" },
+          { label: "قياس رضا العاملين", slug: "employees", page: "staff-satisfaction" },
+        ],
+      },
     ],
   },
   {

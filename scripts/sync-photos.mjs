@@ -45,6 +45,7 @@ const FOLDERS = {
   "wissam/صور دروب مملكتي": "durub",
   "wissam/news/dawry-abtal-wissam": "champions-league",
   "wissam/news/nady-wissam-elramadany": "ramadan-club",
+  "wissam/صور نادي مبادر الرمضاني": "mubadir",
 };
 
 const toPhoto = (r) => ({
@@ -82,6 +83,7 @@ const byTag = {
   durub: [],
   "champions-league": [],
   "ramadan-club": [],
+  "mubadir": [],
 };
 
 for (const [folder, slug] of Object.entries(FOLDERS)) {

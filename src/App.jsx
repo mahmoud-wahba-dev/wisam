@@ -33,6 +33,8 @@ const QuarterlyFinancialReports = lazy(() => import("@/pages/reports/QuarterlyFi
 const AssociationProfile = lazy(() => import("@/pages/reports/AssociationProfile"));
 const OurProgramsPage = lazy(() => import("@/pages/programs/OurProgramsPage"));
 const ProgramPage = lazy(() => import("@/pages/programs/ProgramPage"));
+const BeneficiarySatisfaction = lazy(() => import("@/pages/governance/BeneficiarySatisfaction"));
+const StaffSatisfaction = lazy(() => import("@/pages/governance/StaffSatisfaction"));
 
 // Megamenu entries that have a richer page than the shared placeholder.
 const specialPages = {
@@ -54,6 +56,8 @@ const specialPages = {
   "rate-experience": RateExperience,
   volunteer: Volunteer,
   careers: Careers,
+  "beneficiary-satisfaction": BeneficiarySatisfaction,
+  "staff-satisfaction": StaffSatisfaction,
 };
 
 const pageElement = (page, fallback) => {

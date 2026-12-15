@@ -35,6 +35,12 @@
       "version": 1796700093,
       "width": 1280,
       "height": 710
+    },
+    "mubadir": {
+      "id": "photo_2026-12-15_15-41-35_jpg",
+      "version": 1797342610,
+      "width": 1280,
+      "height": 851
     }
   },
   "byTag": {
@@ -792,6 +798,68 @@
         "version": 1796700099,
         "width": 1280,
         "height": 851
+      }
+    ],
+    "mubadir": [
+      {
+        "id": "photo_2026-12-15_15-41-35_jpg",
+        "version": 1797342610,
+        "width": 1280,
+        "height": 851
+      },
+      {
+        "id": "photo_2026-12-15_15-41-41_jpg",
+        "version": 1797342611,
+        "width": 1280,
+        "height": 851
+      },
+      {
+        "id": "photo_2026-12-15_15-41-45_jpg",
+        "version": 1797342613,
+        "width": 1280,
+        "height": 851
+      },
+      {
+        "id": "photo_2026-12-15_15-41-48_jpg",
+        "version": 1797342614,
+        "width": 1280,
+        "height": 851
+      },
+      {
+        "id": "photo_2026-12-15_15-41-51_jpg",
+        "version": 1797342615,
+        "width": 1280,
+        "height": 851
+      },
+      {
+        "id": "photo_2026-12-15_15-41-54_jpg",
+        "version": 1797342617,
+        "width": 1280,
+        "height": 851
+      },
+      {
+        "id": "photo_2026-12-15_15-43-35_jpg",
+        "version": 1797342618,
+        "width": 1280,
+        "height": 721
+      },
+      {
+        "id": "photo_2026-12-15_15-43-40_jpg",
+        "version": 1797342619,
+        "width": 1280,
+        "height": 714
+      },
+      {
+        "id": "photo_2026-12-15_15-43-43_jpg",
+        "version": 1797342621,
+        "width": 1280,
+        "height": 714
+      },
+      {
+        "id": "photo_2026-12-15_15-43-46_jpg",
+        "version": 1797342622,
+        "width": 1280,
+        "height": 715
       }
     ]
   }
