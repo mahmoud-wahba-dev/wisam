@@ -6,7 +6,10 @@ import { ArrowLeft, ArrowRight, Play } from "lucide-react";
 import "swiper/css/effect-coverflow";
 import { cn } from "@/lib/utils";
 
-const NavButton = ({ label, onClick, disabled, dark, children }) => (
+// Past this many slides a row of dots overflows, so a "3 / 42" counter is shown instead.
+const MAX_DOTS = 12;
+
+const NavButton =({ label, onClick, disabled, dark, children }) => (
   <button
     type="button"
     aria-label={label}
@@ -153,23 +156,38 @@ const CoverflowSlider = ({
           <ArrowRight className="size-5" aria-hidden="true" />
         </NavButton>
 
-        <div className="flex items-center gap-2" role="group" aria-label="التنقل بين الشرائح">
-          {items.map((item, index) => (
-            <button
-              key={item.id}
-              type="button"
-              aria-label={`الشريحة ${index + 1}`}
-              aria-current={index === active ? "true" : undefined}
-              onClick={() => swiperRef.current?.slideTo(index)}
-              className={cn(
-                "h-2 rounded-full transition-[width,background-color] duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
-                index === active
-                  ? "w-7 bg-primary"
-                  : cn("w-2", dark ? "bg-white/35 hover:bg-white/60" : "bg-secondary/25 hover:bg-secondary/50"),
-              )}
-            />
-          ))}
-        </div>
+        {items.length > MAX_DOTS ? (
+          <p
+            aria-live="polite"
+            className={cn(
+              "min-w-20 text-center text-sm font-bold tabular-nums",
+              dark ? "text-white/80" : "text-base-content/70",
+            )}
+          >
+            <span className="sr-only">الشريحة </span>
+            <span className={dark ? "text-white" : "text-base-content"}>{active + 1}</span>
+            {" / "}
+            {items.length}
+          </p>
+        ) : (
+          <div className="flex items-center gap-2" role="group" aria-label="التنقل بين الشرائح">
+            {items.map((item, index) => (
+              <button
+                key={item.id}
+                type="button"
+                aria-label={`الشريحة ${index + 1}`}
+                aria-current={index === active ? "true" : undefined}
+                onClick={() => swiperRef.current?.slideTo(index)}
+                className={cn(
+                  "h-2 rounded-full transition-[width,background-color] duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
+                  index === active
+                    ? "w-7 bg-primary"
+                    : cn("w-2", dark ? "bg-white/35 hover:bg-white/60" : "bg-secondary/25 hover:bg-secondary/50"),
+                )}
+              />
+            ))}
+          </div>
+        )}
 
         <NavButton
           dark={dark}

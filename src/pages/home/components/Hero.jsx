@@ -122,15 +122,15 @@ const Hero = () => {
         />
       </div>
 
-      <div className="container relative z-10 flex min-h-screen flex-col justify-end pb-10 pt-36 sm:pt-44 lg:pb-16">
+      <div className="container relative z-10 flex min-h-screen flex-col justify-end pb-10 pt-36 sm:pt-36 lg:pb-16">
         <div className="grid items-end gap-10 lg:grid-cols-12 lg:gap-8">
           {/* Heading, search and CTA */}
-          <div className="relative z-20 lg:col-span-7">
+          <div className="relative z-20 lg:col-span-7 lg:self-center">
             <h1
               data-aos="fade-up"
               className="text-4xl font-bold leading-tight sm:text-5xl lg:text-6xl xl:text-7xl"
             >
-              ألهم عالمك
+           جيل يسمو   
             </h1>
             <p data-aos="fade-up" data-aos-delay="100" className="mt-2 text-lg text-white/85 sm:text-xl">
               وسام، عطاءٌ يمتد

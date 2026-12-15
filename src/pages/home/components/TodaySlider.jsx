@@ -1,19 +1,25 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
-import { X } from "lucide-react";
+import { ExternalLink, X } from "lucide-react";
 import CoverflowSlider from "@/componets/slider/CoverflowSlider";
+import SocialIcon from "@/componets/ui/SocialIcon";
 import { cn } from "@/lib/utils";
 import {
   TODAY_SLIDER_ARIA_LABEL,
   TODAY_SLIDER_GHOST_LINES,
   TODAY_SLIDER_INITIAL_INDEX,
   TODAY_SLIDER_TITLE,
+  YOUTUBE_CHANNEL_LABEL,
+  YOUTUBE_CHANNEL_URL,
+  YOUTUBE_WATCH_LABEL,
   todaySliderItems,
 } from "@/data/todaySlider";
 
 // Native <dialog> gives us focus trapping, Esc handling and inert background.
+// Closing unmounts the iframe, which stops playback.
 const MediaDialog = ({ item, onClose }) => {
   const dialogRef = useRef(null);
+  const reduceMotion = useReducedMotion();
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -34,31 +40,30 @@ const MediaDialog = ({ item, onClose }) => {
         onClose();
       }}
       onClick={(event) => event.target === dialogRef.current && onClose()}
-      className="m-auto w-[min(92vw,960px)] max-w-none overflow-visible bg-transparent p-0 backdrop:bg-black/80 backdrop:backdrop-blur-sm"
+      className={cn(
+        "m-auto max-w-none overflow-visible bg-transparent p-0 backdrop:bg-black/80 backdrop:backdrop-blur-sm",
+        // Width follows the video's shape so it never overflows the viewport height.
+        item.short
+          ? "w-[min(92vw,420px,calc(72vh*9/16))]"
+          : "w-[min(92vw,960px,calc(68vh*16/9))]",
+      )}
     >
       <motion.div
-        initial={{ opacity: 0, scale: 0.94 }}
+        initial={reduceMotion ? false : { opacity: 0, scale: 0.94 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.25, ease: "easeOut" }}
         className="overflow-hidden rounded-3xl bg-secondary shadow-2xl"
       >
         <div className="relative bg-black">
-          {item.video ? (
-            <video
-              src={item.video}
-              poster={item.image}
-              controls
-              autoPlay
-              playsInline
-              className="max-h-[70vh] w-full object-contain"
-            />
-          ) : (
-            <img
-              src={item.image}
-              alt={item.title}
-              className="max-h-[70vh] w-full object-contain"
-            />
-          )}
+          <iframe
+            src={`https://www.youtube-nocookie.com/embed/${item.youtubeId}?autoplay=1&rel=0&playsinline=1`}
+            title={item.title}
+            allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+            allowFullScreen
+            // YouTube refuses embeds that arrive without a referrer (error 153).
+            referrerPolicy="strict-origin-when-cross-origin"
+            className={cn("block w-full", item.short ? "aspect-[9/16]" : "aspect-video")}
+          />
           <button
             type="button"
             onClick={onClose}
@@ -68,9 +73,20 @@ const MediaDialog = ({ item, onClose }) => {
             <X className="size-5" aria-hidden="true" />
           </button>
         </div>
-        <div className="p-5 text-white">
-          <p className="text-sm font-bold text-primary">{item.category}</p>
-          <h3 className="mt-1 text-xl font-extrabold sm:text-2xl">{item.title}</h3>
+        <div className="flex flex-col gap-3 p-5 text-white sm:flex-row sm:items-end sm:justify-between">
+          <div className="min-w-0">
+            <p className="text-sm font-bold text-primary">{item.category}</p>
+            <h3 className="mt-1 text-lg font-extrabold break-words sm:text-xl">{item.title}</h3>
+          </div>
+          <a
+            href={`https://www.youtube.com/watch?v=${item.youtubeId}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn-sm shrink-0 whitespace-nowrap rounded-full border-white/25 bg-white/10 text-white hover:bg-white/20"
+          >
+            {YOUTUBE_WATCH_LABEL}
+            <ExternalLink className="size-4" aria-hidden="true" />
+          </a>
         </div>
       </motion.div>
     </dialog>
@@ -149,6 +165,23 @@ const TodaySlider = () => {
           onProgress={setProgress}
         />
       </motion.div>
+
+      <div className="container relative mt-6 flex justify-center">
+        <a
+          href={YOUTUBE_CHANNEL_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={cn(
+            "btn rounded-full whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
+            dark
+              ? "border-white/25 bg-white/10 text-white hover:bg-white/20"
+              : "btn-secondary",
+          )}
+        >
+          <SocialIcon id="youtube" className="size-5" />
+          {YOUTUBE_CHANNEL_LABEL}
+        </a>
+      </div>
 
       {playing && <MediaDialog item={playing} onClose={() => setPlaying(null)} />}
     </section>

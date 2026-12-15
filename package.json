@@ -5,11 +5,13 @@
   "type": "module",
   "scripts": {
     "dev": "vite --open",
+    "prebuild": "npm run sync-videos",
     "build": "vite build",
     "lint": "oxlint",
     "preview": "vite preview",
     "sync-photos": "node --env-file=.env.local scripts/sync-photos.mjs",
-    "upload-photos": "node --env-file=.env.local scripts/compress-upload.mjs"
+    "upload-photos": "node --env-file=.env.local scripts/compress-upload.mjs",
+    "sync-videos": "node --env-file-if-exists=.env.local scripts/sync-videos.mjs"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.3",

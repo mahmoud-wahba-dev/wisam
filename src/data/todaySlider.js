@@ -1,61 +1,42 @@
-import { programs } from "@/data/programs";
-import { newsItems } from "@/data/news";
-import { cldImage } from "@/lib/cloudinary";
+import youtubeVideos from "@/data/youtubeVideos.json";
+import { socialLinks } from "@/data/contact";
 
-// Content for the "وسام اليوم" coverflow slider on the home page. Items are
-// mapped from the existing sections (يحدث الآن / منجزاتنا / أخبار الجمعية) so
-// the copy lives in one place. Add a `video` path to any item to make the play
-// button open a real video instead of the enlarged image.
+// Content for the «واجهتنا الإعلامية» coverflow slider on the home page: the
+// association's YouTube videos, newest first. The list is generated locally by
+// `npm run sync-videos` (scripts/sync-videos.mjs) and committed; don't edit
+// youtubeVideos.json by hand.
 
-export const TODAY_SLIDER_TITLE = "واجهتنا اإلعالمية";
-export const TODAY_SLIDER_ARIA_LABEL = "وسام اليوم: أبرز البرامج والمنجزات والأخبار";
+export const TODAY_SLIDER_TITLE = "واجهتنا الإعلامية";
+export const TODAY_SLIDER_ARIA_LABEL = "واجهتنا الإعلامية: أحدث فيديوهات جمعية وسام على يوتيوب";
 
 // Large low-contrast phrases drifting behind the slider.
 export const TODAY_SLIDER_GHOST_LINES = ["حيث تبدأ الحكاية..", "وتصنع الأثر"];
 
-const CATEGORY = {
-  now: "يحدث الآن",
-  achievement: "منجزاتنا",
-  news: "أخبار الجمعية",
-};
+export const YOUTUBE_CHANNEL_URL = socialLinks.find((link) => link.id === "youtube").href;
+export const YOUTUBE_CHANNEL_LABEL = "زيارة قناتنا على يوتيوب";
+export const YOUTUBE_WATCH_LABEL = "مشاهدة على يوتيوب";
 
-const program = (id, category, video) => {
-  const item = programs.find((entry) => entry.id === id);
-  return {
-    id: `program-${item.id}`,
-    category,
-    title: item.title,
-    caption: `${item.title} | ${item.location}`,
-    image: item.image,
-    video,
-  };
-};
+// Gregorian calendar with Latin digits, e.g. "ديسمبر 2026" (plain "ar-SA"
+// would default to the Hijri calendar).
+const monthYear = new Intl.DateTimeFormat("ar-u-ca-gregory-nu-latn", {
+  month: "long",
+  year: "numeric",
+});
 
-const news = (id, category, title) => {
-  const item = newsItems.find((entry) => entry.id === id);
-  const image = item?.cover
-    ? cldImage(item.cover, "cover").src
-    : undefined;
-  return {
-    id: `news-${item.id}`,
-    category,
-    title,
-    caption: `${title} | ${item.date}`,
-    image,
-  };
-};
+export const todaySliderItems = youtubeVideos.map((video) => ({
+  id: `yt-${video.id}`,
+  youtubeId: video.id,
+  short: video.short,
+  title: video.title,
+  caption: video.title,
+  image: video.thumb,
+  category: video.publishedAt
+    ? monthYear.format(new Date(video.publishedAt))
+    : video.short
+      ? "فيديو قصير"
+      : "فيديو",
+}));
 
-// Interleaved so the three categories are visible side by side.
-export const todaySliderItems = [
-  program("child-saturday", CATEGORY.now),
-  program("craft-session", CATEGORY.achievement),
-  news("mayadeen-al-ashbal", CATEGORY.news, "ميادين الأشبال"),
-  program("wind-energy", CATEGORY.now),
-  // Demo clip so the client can see the video flow end to end.
-  program("library-workshop", CATEGORY.now, "/videos/hero-bg-loop.mp4"),
-  program("cat-in-a-box", CATEGORY.achievement),
-  news("summer-club", CATEGORY.news, "نادي وسام الصيفي"),
-  news("rawah", CATEGORY.news, "برنامج رواح"),
-];
-
-export const TODAY_SLIDER_INITIAL_INDEX = 4;
+// Start a little in, so the newest videos sit near the centre with cards on
+// both sides.
+export const TODAY_SLIDER_INITIAL_INDEX = Math.max(0, Math.min(2, todaySliderItems.length - 1));
