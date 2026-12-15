@@ -1,6 +1,6 @@
 import { Calendar, Heart, MapPin, Users } from "lucide-react";
 import { Link } from "react-router";
-import { CardBody, CardContainer, CardItem } from "@/componets/ui/3d-card";
+import { LiftCard } from "@/componets/ui/3d-card";
 
 const Tag = ({ children, tone = "warm" }) => (
   <span
@@ -40,9 +40,12 @@ const ProgramCard = ({
   const detailPath = `/programs/${id}`;
 
   return (
-    <CardContainer containerClassName="max-w-sm" className="h-full">
-    <CardBody as="article" className="flex w-full flex-col rounded-3xl bg-white text-secondary shadow-lg shadow-black/10">
-      <CardItem translateZ={30} className="w-full shrink-0">
+    <LiftCard
+      as="article"
+      containerClassName="max-w-sm"
+      surfaceClassName="bg-white text-secondary shadow-lg shadow-black/10"
+    >
+      <div className="w-full shrink-0">
         <Link
           to={detailPath}
           tabIndex={-1}
@@ -56,10 +59,10 @@ const ProgramCard = ({
             className="size-full object-cover transition-transform duration-500 hover:scale-105"
           />
         </Link>
-      </CardItem>
+      </div>
 
       {/* Card body: content at the top, link + CTA pinned to the bottom */}
-      <CardItem translateZ={20} className="flex flex-1 flex-col p-5">
+      <div className="flex flex-1 flex-col p-5">
         {tags.length > 0 && (
           <div className="mb-3 flex flex-wrap justify-between gap-2">
             <div className="gap-2 space-x-2">
@@ -110,9 +113,8 @@ const ProgramCard = ({
             {cta}
           </Link>
         </div>
-      </CardItem>
-    </CardBody>
-    </CardContainer>
+      </div>
+    </LiftCard>
   );
 };
 

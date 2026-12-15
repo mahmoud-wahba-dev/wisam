@@ -5,6 +5,8 @@ import { useReducedMotion } from "motion/react";
 import { ArrowLeft, ArrowRight, Play } from "lucide-react";
 import "swiper/css/effect-coverflow";
 import { cn } from "@/lib/utils";
+import { LiftCard } from "@/componets/ui/3d-card";
+import { MIRROR_LIFT } from "@/componets/ui/3d-card-lift";
 
 // Past this many slides a row of dots overflows, so a "3 / 42" counter is shown instead.
 const MAX_DOTS = 12;
@@ -82,7 +84,8 @@ const CoverflowSlider = ({
           setActive(instance.activeIndex);
           onActiveChange?.(instance.activeIndex);
         }}
-        className="!pt-10 !pb-3"
+        // Room below the cards so the lifted card isn't clipped on hover.
+        className="!pt-10 !pb-10"
       >
         {items.map((item, index) => {
           const isActive = index === active;
@@ -91,18 +94,24 @@ const CoverflowSlider = ({
               key={item.id}
               className="group/slide !h-auto !w-[min(72vw,260px)] sm:!w-[300px] lg:!w-[340px]"
             >
-              <button
+              {/* Same lift as the hero cards, turned the other way for variety. */}
+              <LiftCard
+                as="button"
                 type="button"
+                lift={MIRROR_LIFT}
                 onClick={() =>
                   isActive ? onPlay(item) : swiperRef.current?.slideTo(index)
                 }
                 aria-label={isActive ? `تشغيل: ${item.title}` : `الانتقال إلى: ${item.title}`}
                 className={cn(
-                  "block w-full rounded-3xl border p-2.5 text-start shadow-xl transition-[opacity,scale,background-color] duration-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
+                  "text-start transition-[opacity,scale] duration-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
+                  isActive ? "scale-100 opacity-100" : "scale-[0.92] opacity-70",
+                )}
+                surfaceClassName={cn(
+                  "block border p-2.5 shadow-xl transition-[transform,box-shadow,background-color]",
                   dark
                     ? "border-white/20 bg-white/10 shadow-black/30 backdrop-blur-md"
                     : "border-secondary/15 bg-base-100 shadow-secondary/15",
-                  isActive ? "scale-100 opacity-100" : "scale-[0.92] opacity-70",
                 )}
               >
                 <span className="relative block aspect-[16/15] overflow-hidden rounded-2xl">
@@ -151,13 +160,13 @@ const CoverflowSlider = ({
                 >
                   <span className="line-clamp-1">{item.caption}</span>
                 </span>
-              </button>
+              </LiftCard>
             </SwiperSlide>
           );
         })}
       </Swiper>
 
-      <div className="mt-4 flex items-center justify-center gap-4">
+      <div className="flex items-center justify-center gap-4">
         <NavButton
           dark={dark}
           label="السابق"

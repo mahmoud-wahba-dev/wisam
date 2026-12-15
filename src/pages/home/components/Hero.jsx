@@ -5,6 +5,7 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import { HERO_POSTER, HERO_VIDEO } from "@/data/heroVideo";
 import { HERO_PROGRAMS_CTA, heroSlides as slides } from "@/data/heroSlides";
 import { CardBody, CardContainer, CardItem } from "@/componets/ui/3d-card";
+import { HERO_LIFT } from "@/componets/ui/3d-card-lift";
 
 const SearchIcon = () => (
   <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
@@ -205,9 +206,7 @@ const Hero = () => {
                       >
                         {/* The artwork floats off the card on hover, like Aceternity's 3D card demo. */}
                         <CardItem
-                          translateZ={70}
-                          rotateX={10}
-                          rotateZ={-5}
+                          {...HERO_LIFT}
                           className="absolute inset-0 overflow-hidden rounded-3xl group-hover:shadow-2xl group-hover:shadow-black/50"
                         >
                           <img

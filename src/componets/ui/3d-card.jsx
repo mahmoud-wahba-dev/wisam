@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
+import { HERO_LIFT } from "./3d-card-lift";
 
 const MouseEnterContext = createContext(false);
 
@@ -99,3 +100,42 @@ export const CardItem = ({
     </Tag>
   );
 };
+
+/**
+ * A card whose whole visible surface (background, corners, shadow and
+ * content) lifts and tilts as one piece, like the hero cards. Put the
+ * card's look in `surfaceClassName`; `as`, `className` and the other props
+ * go to the outer element (the link or article). `lift` picks the hover
+ * pose (`HERO_LIFT` or `MIRROR_LIFT` from ./3d-card-lift).
+ */
+export const LiftCard = ({
+  as,
+  lift = HERO_LIFT,
+  children,
+  className,
+  surfaceClassName,
+  containerClassName,
+  ...rest
+}) => (
+  // The hovered card is raised so its lifted surface paints over its neighbours.
+  <CardContainer
+    containerClassName={cn("relative hover:z-10", containerClassName)}
+    className="h-full"
+  >
+    <CardBody
+      as={as}
+      className={cn("group relative flex w-full rounded-3xl", className)}
+      {...rest}
+    >
+      <CardItem
+        {...lift}
+        className={cn(
+          "flex w-full flex-col rounded-3xl transition-[transform,box-shadow] group-hover:shadow-2xl group-hover:shadow-black/40",
+          surfaceClassName
+        )}
+      >
+        {children}
+      </CardItem>
+    </CardBody>
+  </CardContainer>
+);

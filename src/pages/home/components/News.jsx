@@ -6,7 +6,7 @@ import { Link } from "react-router";
 import SliderControls from "./SliderControls";
 import { newsItems } from "@/data/news";
 import { cldImage } from "@/lib/cloudinary";
-import { CardBody, CardContainer, CardItem } from "@/componets/ui/3d-card";
+import { LiftCard } from "@/componets/ui/3d-card";
 
 const News = () => {
   const swiperRef = useRef(null);
@@ -42,7 +42,8 @@ const News = () => {
             1024: { slidesPerView: 3, spaceBetween: 24 },
             1280: { slidesPerView: 4, spaceBetween: 28 },
           }}
-          className="mySwiper"
+          // Room above and below so the lifted card isn't clipped on hover.
+          className="mySwiper !-my-10 !py-10"
         >
           {newsItems.map((item, index) => {
             const cover = item.cover
@@ -56,51 +57,38 @@ const News = () => {
                   data-aos-delay={index * 100}
                   className="flex w-full"
                 >
-                  <CardContainer className="h-full">
-                    <CardBody
-                      as={Link}
-                      to={`/media-center/news/${item.id}`}
-                      className="group flex w-full flex-col"
-                    >
-                      <CardItem
-                        translateZ={40}
-                        className="w-full overflow-hidden rounded-3xl bg-white/10"
-                      >
-                        {cover ? (
-                          <img
-                            {...cover}
-                            sizes="(min-width: 1280px) 18rem, (min-width: 640px) 30vw, 80vw"
-                            alt={item.title}
-                            loading="lazy"
-                            decoding="async"
-                            className="aspect-4/3 w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                          />
-                        ) : (
-                          <div className="aspect-4/3 w-full bg-white/10" />
-                        )}
-                      </CardItem>
+                  <LiftCard
+                    as={Link}
+                    to={`/media-center/news/${item.id}`}
+                    surfaceClassName="group-hover:shadow-none"
+                  >
+                    <div className="w-full overflow-hidden rounded-3xl bg-white/10 transition-shadow duration-200 group-hover:shadow-2xl group-hover:shadow-black/40">
+                      {cover ? (
+                        <img
+                          {...cover}
+                          sizes="(min-width: 1280px) 18rem, (min-width: 640px) 30vw, 80vw"
+                          alt={item.title}
+                          loading="lazy"
+                          decoding="async"
+                          className="aspect-4/3 w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        />
+                      ) : (
+                        <div className="aspect-4/3 w-full bg-white/10" />
+                      )}
+                    </div>
 
-                      <CardItem
-                        as="h3"
-                        translateZ={30}
-                        className="mt-6 line-clamp-2 text-xl font-extrabold leading-snug text-white transition-colors group-hover:text-primary sm:text-2xl"
-                      >
-                        {item.title}
-                      </CardItem>
+                    <h3 className="mt-6 line-clamp-2 text-xl font-extrabold leading-snug text-white transition-colors group-hover:text-primary sm:text-2xl">
+                      {item.title}
+                    </h3>
 
-                      <CardItem
-                        as="p"
-                        translateZ={20}
-                        className="mt-3 line-clamp-3 text-sm leading-relaxed text-white/75"
-                      >
-                        {item.excerpt}
-                      </CardItem>
+                    <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-white/75">
+                      {item.excerpt}
+                    </p>
 
-                      <p className="mt-auto pt-6 text-sm font-semibold text-white/80">
-                        {item.date}
-                      </p>
-                    </CardBody>
-                  </CardContainer>
+                    <p className="mt-auto pt-6 text-sm font-semibold text-white/80">
+                      {item.date}
+                    </p>
+                    </LiftCard>
                 </div>
               </SwiperSlide>
             );

@@ -6,67 +6,63 @@ import { cn } from "@/lib/utils";
 // import { products } from "@/data/products";
 import { trainingBags, trainingBagsIntro } from "@/data/trainingBags";
 import { cldImage } from "@/lib/cloudinary";
-import { CardBody, CardContainer, CardItem } from "@/componets/ui/3d-card";
+import { LiftCard } from "@/componets/ui/3d-card";
 // import { ProductPrice } from "@/componets/ui/ProductPrice";
 
 const BagCard = ({ bag, highlighted }) => {
   const cover = bag.cover ? cldImage(bag.cover, "cover") : null;
 
   return (
-    <CardContainer className="h-full">
-      <CardBody
-        as="article"
-        id={bag.id}
-        className={cn(
-          "flex w-full scroll-mt-32 flex-col rounded-3xl bg-white text-secondary shadow-lg shadow-black/15 transition-shadow duration-500",
-          highlighted && "outline-4 outline-offset-4 outline-primary"
+    <LiftCard
+      as="article"
+      id={bag.id}
+      className={cn(
+        "scroll-mt-32",
+        highlighted && "outline-4 outline-offset-4 outline-primary"
+      )}
+      surfaceClassName="bg-white text-secondary shadow-lg shadow-black/15"
+    >
+      <div className="flex w-full items-center justify-center overflow-hidden rounded-t-3xl bg-base-200 p-4">
+        {cover ? (
+          <img
+            {...cover}
+            sizes="(min-width: 1024px) 16rem, (min-width: 640px) 40vw, 70vw"
+            alt={bag.title}
+            loading="lazy"
+            decoding="async"
+            className="aspect-3/4 max-h-72 w-auto max-w-full object-contain"
+          />
+        ) : (
+          <div className="aspect-3/4 w-40 bg-base-300" />
         )}
-      >
-        <CardItem
-          translateZ={40}
-          className="flex w-full items-center justify-center rounded-t-3xl bg-base-200 p-4"
-        >
-          {cover ? (
-            <img
-              {...cover}
-              sizes="(min-width: 1024px) 16rem, (min-width: 640px) 40vw, 70vw"
-              alt={bag.title}
-              loading="lazy"
-              decoding="async"
-              className="aspect-3/4 max-h-72 w-auto max-w-full object-contain"
-            />
-          ) : (
-            <div className="aspect-3/4 w-40 bg-base-300" />
-          )}
-        </CardItem>
-        <CardItem translateZ={25} className="flex flex-1 flex-col p-5">
-          <h3 className="text-lg font-extrabold leading-snug sm:text-xl">
-            {bag.title}
-          </h3>
-          <p className="mt-3 text-sm leading-relaxed text-secondary/75">
-            {bag.description}
+      </div>
+      <div className="flex flex-1 flex-col p-5">
+        <h3 className="text-lg font-extrabold leading-snug sm:text-xl">
+          {bag.title}
+        </h3>
+        <p className="mt-3 text-sm leading-relaxed text-secondary/75">
+          {bag.description}
+        </p>
+        {bag.audience && (
+          <p className="mt-3 text-sm leading-relaxed text-secondary/80">
+            <span className="font-bold text-accent">الفئة المستهدفة: </span>
+            {bag.audience}
           </p>
-          {bag.audience && (
-            <p className="mt-3 text-sm leading-relaxed text-secondary/80">
-              <span className="font-bold text-accent">الفئة المستهدفة: </span>
-              {bag.audience}
-            </p>
-          )}
-          {bag.feature && (
-            <p className="mt-2 text-sm leading-relaxed text-secondary/80">
-              <span className="font-bold text-accent">ميزة الحقيبة: </span>
-              {bag.feature}
-            </p>
-          )}
-          {bag.goal && (
-            <p className="mt-2 text-sm leading-relaxed text-secondary/80">
-              <span className="font-bold text-accent">الهدف: </span>
-              {bag.goal}
-            </p>
-          )}
-        </CardItem>
-      </CardBody>
-    </CardContainer>
+        )}
+        {bag.feature && (
+          <p className="mt-2 text-sm leading-relaxed text-secondary/80">
+            <span className="font-bold text-accent">ميزة الحقيبة: </span>
+            {bag.feature}
+          </p>
+        )}
+        {bag.goal && (
+          <p className="mt-2 text-sm leading-relaxed text-secondary/80">
+            <span className="font-bold text-accent">الهدف: </span>
+            {bag.goal}
+          </p>
+        )}
+      </div>
+    </LiftCard>
   );
 };
 
@@ -114,30 +110,29 @@ const Products = () => {
           </h2>
           <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {products.map((product) => (
-              <CardContainer key={product.id} className="h-full">
-                <CardBody
-                  as="article"
-                  className="flex w-full flex-col rounded-3xl bg-white text-secondary shadow-lg shadow-black/15"
-                >
-                  <CardItem translateZ={40} className="w-full">
-                    <img
-                      src={product.image}
-                      alt={product.title}
-                      loading="lazy"
-                      className="aspect-4/3 w-full rounded-t-3xl object-cover"
-                    />
-                  </CardItem>
-                  <CardItem translateZ={25} className="flex flex-1 flex-col p-5">
-                    <h3 className="text-xl font-extrabold leading-snug">
-                      {product.title}
-                    </h3>
-                    <p className="mt-3 text-sm leading-relaxed text-secondary/75">
-                      {product.description}
-                    </p>
-                    <ProductPrice product={product} className="mt-auto pt-5" />
-                  </CardItem>
-                </CardBody>
-              </CardContainer>
+              <LiftCard
+                key={product.id}
+                as="article"
+                surfaceClassName="bg-white text-secondary shadow-lg shadow-black/15"
+              >
+                <div className="w-full">
+                  <img
+                    src={product.image}
+                    alt={product.title}
+                    loading="lazy"
+                    className="aspect-4/3 w-full rounded-t-3xl object-cover"
+                  />
+                </div>
+                <div className="flex flex-1 flex-col p-5">
+                  <h3 className="text-xl font-extrabold leading-snug">
+                    {product.title}
+                  </h3>
+                  <p className="mt-3 text-sm leading-relaxed text-secondary/75">
+                    {product.description}
+                  </p>
+                  <ProductPrice product={product} className="mt-auto pt-5" />
+                </div>
+              </LiftCard>
             ))}
           </div>
         </section>

@@ -8,7 +8,7 @@ import { FreeMode, A11y } from "swiper/modules";
 import SliderControls from "./SliderControls";
 import { trainingBags } from "@/data/trainingBags";
 import { cldImage } from "@/lib/cloudinary";
-import { CardBody, CardContainer, CardItem } from "@/componets/ui/3d-card";
+import { LiftCard } from "@/componets/ui/3d-card";
 
 const EASE = [0.22, 1, 0.36, 1];
 
@@ -76,48 +76,45 @@ const OurProducts = () => {
                 1024: { slidesPerView: 3, spaceBetween: 24 },
                 1280: { slidesPerView: 4, spaceBetween: 28 },
               }}
-              className="!pb-2"
+              // Room above and below so the lifted card isn't clipped on hover.
+              className="!-my-10 !py-10"
             >
               {trainingBags.map((bag) => {
                 const cover = bag.cover ? cldImage(bag.cover, "cover") : null;
                 return (
                   <SwiperSlide key={bag.id} className="!h-auto flex">
-                    <CardContainer className="h-full w-full">
-                      <CardBody
-                        as={Link}
-                        to={`/products#${bag.id}`}
-                        className="group flex w-full flex-col rounded-3xl bg-white text-secondary shadow-lg shadow-black/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
-                      >
-                        <CardItem
-                          translateZ={40}
-                          className="flex w-full items-center justify-center rounded-t-3xl bg-base-200 p-4"
-                        >
-                          {cover ? (
-                            <img
-                              {...cover}
-                              sizes="(min-width: 1280px) 16rem, (min-width: 640px) 40vw, 80vw"
-                              alt=""
-                              loading="lazy"
-                              decoding="async"
-                              className="aspect-3/4 max-h-56 w-auto max-w-full object-contain"
-                            />
-                          ) : (
-                            <div className="aspect-3/4 w-32 bg-base-300" />
-                          )}
-                        </CardItem>
-                        <CardItem translateZ={25} className="flex flex-1 flex-col p-5">
-                          <h3 className="line-clamp-2 text-xl font-extrabold leading-snug transition-colors group-hover:text-primary">
-                            {bag.title}
-                          </h3>
-                          <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-secondary/75">
-                            {bag.description}
-                          </p>
-                          <span className="mt-auto pt-4 text-sm font-bold text-accent">
-                            التفاصيل <span aria-hidden="true">←</span>
-                          </span>
-                        </CardItem>
-                      </CardBody>
-                    </CardContainer>
+                    <LiftCard
+                      as={Link}
+                      to={`/products#${bag.id}`}
+                      className="focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+                      surfaceClassName="bg-white text-secondary shadow-lg shadow-black/10"
+                    >
+                      <div className="flex w-full items-center justify-center overflow-hidden rounded-t-3xl bg-base-200 p-4">
+                        {cover ? (
+                          <img
+                            {...cover}
+                            sizes="(min-width: 1280px) 16rem, (min-width: 640px) 40vw, 80vw"
+                            alt=""
+                            loading="lazy"
+                            decoding="async"
+                            className="aspect-3/4 max-h-56 w-auto max-w-full object-contain"
+                          />
+                        ) : (
+                          <div className="aspect-3/4 w-32 bg-base-300" />
+                        )}
+                      </div>
+                      <div className="flex flex-1 flex-col p-5">
+                        <h3 className="line-clamp-2 text-xl font-extrabold leading-snug transition-colors group-hover:text-primary">
+                          {bag.title}
+                        </h3>
+                        <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-secondary/75">
+                          {bag.description}
+                        </p>
+                        <span className="mt-auto pt-4 text-sm font-bold text-accent">
+                          التفاصيل <span aria-hidden="true">←</span>
+                        </span>
+                      </div>
+                    </LiftCard>
                   </SwiperSlide>
                 );
               })}

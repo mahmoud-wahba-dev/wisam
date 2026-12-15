@@ -1,7 +1,7 @@
 import { createRef, useMemo, useRef } from "react";
 import { AnimatedBeam } from "@/componets/ui/animated-beam";
 import { NumberTicker } from "@/componets/ui/number-ticker";
-import { CardBody, CardContainer, CardItem } from "@/componets/ui/3d-card";
+import { LiftCard } from "@/componets/ui/3d-card";
 import { stats } from "@/data/stats";
 
 const Stats = () => {
@@ -42,25 +42,21 @@ const Stats = () => {
               />
 
               <div data-aos="fade-up" data-aos-delay={index * 100} className="h-full">
-                <CardContainer containerClassName="h-full" className="h-full">
-                  <CardBody className="flex w-full flex-col items-center rounded-3xl border border-b-0 border-primary/40 bg-gradient-to-b from-white/[0.07] to-transparent px-4 pt-9 pb-10 text-center">
-                    <CardItem translateZ={40}>
-                      <Icon className="size-9 text-white" strokeWidth={1.5} aria-hidden="true" />
-                    </CardItem>
-                    {/* Font size follows the card width (cqw) so "+5,000" always fits on one line. */}
-                    <CardItem
-                      translateZ={60}
-                      dir="ltr"
-                      className="mt-4 whitespace-nowrap text-[min(3rem,17cqw)] font-extrabold leading-tight text-primary"
-                    >
-                      <span className="align-top text-[0.6em]">+</span>
-                      <NumberTicker value={value} delay={index * 0.1} />
-                    </CardItem>
-                    <CardItem translateZ={30} className="mt-3 text-lg text-white/90 lg:text-xl">
-                      {label}
-                    </CardItem>
-                  </CardBody>
-                </CardContainer>
+                <LiftCard
+                  containerClassName="h-full"
+                  surfaceClassName="items-center border border-b-0 border-primary/40 bg-gradient-to-b from-white/[0.07] to-transparent px-4 pt-9 pb-10 text-center"
+                >
+                  <Icon className="size-9 text-white" strokeWidth={1.5} aria-hidden="true" />
+                  {/* Font size follows the card width (cqw) so "+5,000" always fits on one line. */}
+                  <div
+                    dir="ltr"
+                    className="mt-4 whitespace-nowrap text-[min(3rem,17cqw)] font-extrabold leading-tight text-primary"
+                  >
+                    <span className="align-top text-[0.6em]">+</span>
+                    <NumberTicker value={value} delay={index * 0.1} />
+                  </div>
+                  <p className="mt-3 text-lg text-white/90 lg:text-xl">{label}</p>
+                </LiftCard>
               </div>
             </li>
           ))}
