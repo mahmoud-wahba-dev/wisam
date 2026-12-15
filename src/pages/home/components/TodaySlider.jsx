@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
-import { ExternalLink, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, ExternalLink, X } from "lucide-react";
 import CoverflowSlider from "@/componets/slider/CoverflowSlider";
 import SocialIcon from "@/componets/ui/SocialIcon";
 import { cn } from "@/lib/utils";
@@ -15,11 +15,35 @@ import {
   todaySliderItems,
 } from "@/data/todaySlider";
 
+const roundButton =
+  "grid shrink-0 place-items-center rounded-full border border-white/25 bg-white/10 text-white backdrop-blur-md transition-colors hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:pointer-events-none disabled:opacity-30";
+
+// RTL: "previous" sits on the right (start) and points right, like the carousel.
+const PrevIcon = ArrowRight;
+const NextIcon = ArrowLeft;
+
+// Panel widths are capped by the viewport height (minus the top bar and
+// footer) so the whole player always fits on screen. md+ also leaves room for
+// the side arrows.
+const PANEL_WIDTH = {
+  short:
+    "w-[min(calc(100vw_-_2rem),400px,calc((100dvh_-_15rem)*9/16))] md:w-[min(calc(100vw_-_12rem),400px,calc((100dvh_-_14rem)*9/16))]",
+  wide:
+    "w-[min(calc(100vw_-_2rem),960px,calc((100dvh_-_15rem)*16/9))] md:w-[min(calc(100vw_-_12rem),960px,calc((100dvh_-_14rem)*16/9))]",
+};
+
 // Native <dialog> gives us focus trapping, Esc handling and inert background.
-// Closing unmounts the iframe, which stops playback.
-const MediaDialog = ({ item, onClose }) => {
+// Changing video remounts the iframe (keyed by id); closing unmounts it, which
+// stops playback.
+const MediaDialog = ({ items, index, onChange, onClose }) => {
   const dialogRef = useRef(null);
+  const rowRef = useRef(null);
   const reduceMotion = useReducedMotion();
+  const item = items[index];
+  const hasPrev = index > 0;
+  const hasNext = index < items.length - 1;
+  const prev = () => hasPrev && onChange(index - 1);
+  const next = () => hasNext && onChange(index + 1);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -31,6 +55,12 @@ const MediaDialog = ({ item, onClose }) => {
     };
   }, []);
 
+  const counter = (
+    <p aria-live="polite" className="text-sm font-bold tabular-nums text-white/70">
+      <span className="text-white">{index + 1}</span> / {items.length}
+    </p>
+  );
+
   return (
     <dialog
       ref={dialogRef}
@@ -39,56 +69,124 @@ const MediaDialog = ({ item, onClose }) => {
         event.preventDefault();
         onClose();
       }}
-      onClick={(event) => event.target === dialogRef.current && onClose()}
-      className={cn(
-        "m-auto max-w-none overflow-visible bg-transparent p-0 backdrop:bg-black/80 backdrop:backdrop-blur-sm",
-        // Width follows the video's shape so it never overflows the viewport height.
-        item.short
-          ? "w-[min(92vw,420px,calc(72vh*9/16))]"
-          : "w-[min(92vw,960px,calc(68vh*16/9))]",
-      )}
+      // The backdrop and the empty space around the panel both close it.
+      onClick={(event) =>
+        (event.target === dialogRef.current || event.target === rowRef.current) && onClose()
+      }
+      onKeyDown={(event) => {
+        // Mirrored for RTL: the left arrow key moves forward.
+        if (event.key === "ArrowLeft") next();
+        if (event.key === "ArrowRight") prev();
+      }}
+      className="m-auto max-w-none overflow-visible bg-transparent p-0 backdrop:bg-black/85 backdrop:backdrop-blur-sm"
     >
-      <motion.div
-        initial={reduceMotion ? false : { opacity: 0, scale: 0.94 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 0.25, ease: "easeOut" }}
-        className="overflow-hidden rounded-3xl bg-secondary shadow-2xl"
-      >
-        <div className="relative bg-black">
-          <iframe
-            src={`https://www.youtube-nocookie.com/embed/${item.youtubeId}?autoplay=1&rel=0&playsinline=1`}
-            title={item.title}
-            allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-            allowFullScreen
-            // YouTube refuses embeds that arrive without a referrer (error 153).
-            referrerPolicy="strict-origin-when-cross-origin"
-            className={cn("block w-full", item.short ? "aspect-[9/16]" : "aspect-video")}
-          />
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="إغلاق"
-            className="absolute top-3 end-3 grid size-10 place-items-center rounded-full bg-black/60 text-white transition-colors hover:bg-black/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-          >
-            <X className="size-5" aria-hidden="true" />
-          </button>
-        </div>
-        <div className="flex flex-col gap-3 p-5 text-white sm:flex-row sm:items-end sm:justify-between">
-          <div className="min-w-0">
-            <p className="text-sm font-bold text-primary">{item.category}</p>
-            <h3 className="mt-1 text-lg font-extrabold break-words sm:text-xl">{item.title}</h3>
+      <div ref={rowRef} className="flex items-center gap-5">
+        <button
+          type="button"
+          onClick={prev}
+          disabled={!hasPrev}
+          aria-label="الفيديو السابق"
+          className={cn(roundButton, "hidden size-12 md:grid")}
+        >
+          <PrevIcon className="size-5" aria-hidden="true" />
+        </button>
+
+        <motion.div
+          initial={reduceMotion ? false : { opacity: 0, scale: 0.96 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.25, ease: "easeOut" }}
+          className={cn(
+            "transition-[width] duration-300",
+            PANEL_WIDTH[item.short ? "short" : "wide"],
+          )}
+        >
+          {/* Top bar, kept off the video so it never covers YouTube's controls. */}
+          <div className="mb-3 flex items-center justify-between gap-3">
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={prev}
+                disabled={!hasPrev}
+                aria-label="الفيديو السابق"
+                className={cn(roundButton, "size-9 md:hidden")}
+              >
+                <PrevIcon className="size-4" aria-hidden="true" />
+              </button>
+              {counter}
+              <button
+                type="button"
+                onClick={next}
+                disabled={!hasNext}
+                aria-label="الفيديو التالي"
+                className={cn(roundButton, "size-9 md:hidden")}
+              >
+                <NextIcon className="size-4" aria-hidden="true" />
+              </button>
+            </div>
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="إغلاق"
+              className={cn(roundButton, "size-10")}
+            >
+              <X className="size-5" aria-hidden="true" />
+            </button>
           </div>
-          <a
-            href={`https://www.youtube.com/watch?v=${item.youtubeId}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn btn-sm shrink-0 whitespace-nowrap rounded-full border-white/25 bg-white/10 text-white hover:bg-white/20"
-          >
-            {YOUTUBE_WATCH_LABEL}
-            <ExternalLink className="size-4" aria-hidden="true" />
-          </a>
-        </div>
-      </motion.div>
+
+          <div className="overflow-hidden rounded-3xl bg-secondary shadow-2xl ring-1 ring-white/10">
+            <motion.div
+              key={item.youtubeId}
+              initial={reduceMotion ? false : { opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.3 }}
+              className="bg-black"
+            >
+              <iframe
+                src={`https://www.youtube-nocookie.com/embed/${item.youtubeId}?autoplay=1&rel=0&playsinline=1`}
+                title={item.title}
+                allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+                allowFullScreen
+                // YouTube refuses embeds that arrive without a referrer (error 153).
+                referrerPolicy="strict-origin-when-cross-origin"
+                className={cn("block w-full", item.short ? "aspect-[9/16]" : "aspect-video")}
+              />
+            </motion.div>
+
+            {/* Laid out by the panel's own width, not the window's, so a
+                narrow Short stacks instead of squeezing the title. */}
+            <div className="@container px-4 py-3.5 text-white">
+              <div className="flex flex-col gap-3 @lg:flex-row @lg:items-center @lg:justify-between">
+                <div className="min-w-0">
+                  <p className="text-xs font-bold text-primary">{item.category}</p>
+                  <h3 className="mt-0.5 line-clamp-2 text-base leading-snug font-extrabold @lg:text-lg">
+                    {item.title}
+                  </h3>
+                </div>
+                <a
+                  href={`https://www.youtube.com/watch?v=${item.youtubeId}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-sm shrink-0 self-start whitespace-nowrap rounded-full border-white/25 bg-white/10 text-white hover:bg-white/20 @lg:self-auto"
+                >
+                  <SocialIcon id="youtube" className="size-4" />
+                  {YOUTUBE_WATCH_LABEL}
+                  <ExternalLink className="size-3.5" aria-hidden="true" />
+                </a>
+              </div>
+            </div>
+          </div>
+        </motion.div>
+
+        <button
+          type="button"
+          onClick={next}
+          disabled={!hasNext}
+          aria-label="الفيديو التالي"
+          className={cn(roundButton, "hidden size-12 md:grid")}
+        >
+          <NextIcon className="size-5" aria-hidden="true" />
+        </button>
+      </div>
     </dialog>
   );
 };
@@ -98,7 +196,15 @@ const TodaySlider = () => {
   // Dark teal only; the toggle is hidden (light styling stays in CoverflowSlider).
   const dark = true;
   const [progress, setProgress] = useState(0.5);
-  const [playing, setPlaying] = useState(null);
+  const [playingIndex, setPlayingIndex] = useState(null);
+  const sliderRef = useRef(null);
+
+  // Keep the carousel in step with the modal, so closing it lands on the
+  // video that was just watched.
+  const showVideo = (index) => {
+    setPlayingIndex(index);
+    sliderRef.current?.slideTo(index);
+  };
 
   return (
     <section
@@ -161,8 +267,9 @@ const TodaySlider = () => {
           items={todaySliderItems}
           initialIndex={TODAY_SLIDER_INITIAL_INDEX}
           dark={dark}
-          onPlay={setPlaying}
+          onPlay={(item) => setPlayingIndex(todaySliderItems.indexOf(item))}
           onProgress={setProgress}
+          swiperRef={sliderRef}
         />
       </motion.div>
 
@@ -183,7 +290,14 @@ const TodaySlider = () => {
         </a>
       </div>
 
-      {playing && <MediaDialog item={playing} onClose={() => setPlaying(null)} />}
+      {playingIndex !== null && (
+        <MediaDialog
+          items={todaySliderItems}
+          index={playingIndex}
+          onChange={showVideo}
+          onClose={() => setPlayingIndex(null)}
+        />
+      )}
     </section>
   );
 };

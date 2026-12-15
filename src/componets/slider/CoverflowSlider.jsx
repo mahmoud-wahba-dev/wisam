@@ -35,6 +35,8 @@ const NavButton =({ label, onClick, disabled, dark, children }) => (
  * @param {boolean}  props.dark         dark (teal) or light colouring
  * @param {(item) => void} props.onPlay open the media for an item
  * @param {(progress: number) => void} props.onProgress Swiper progress, 0..1
+ * @param {{ current: object }} [props.swiperRef] receives the Swiper instance,
+ *   so a parent can drive it (e.g. `slideTo`)
  */
 const CoverflowSlider = ({
   items,
@@ -43,6 +45,7 @@ const CoverflowSlider = ({
   onPlay,
   onProgress,
   onActiveChange,
+  swiperRef: externalRef,
 }) => {
   const swiperRef = useRef(null);
   const reduceMotion = useReducedMotion();
@@ -71,6 +74,7 @@ const CoverflowSlider = ({
         a11y={{ slideRole: "group" }}
         onSwiper={(instance) => {
           swiperRef.current = instance;
+          if (externalRef) externalRef.current = instance;
           onProgress?.(instance.progress);
         }}
         onProgress={(_, value) => onProgress?.(value)}
