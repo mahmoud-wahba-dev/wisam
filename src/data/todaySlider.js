@@ -7,7 +7,7 @@ import { cldImage } from "@/lib/cloudinary";
 // the copy lives in one place. Add a `video` path to any item to make the play
 // button open a real video instead of the enlarged image.
 
-export const TODAY_SLIDER_TITLE = "وسام اليوم";
+export const TODAY_SLIDER_TITLE = "واجهتنا اإلعالمية";
 export const TODAY_SLIDER_ARIA_LABEL = "وسام اليوم: أبرز البرامج والمنجزات والأخبار";
 
 // Large low-contrast phrases drifting behind the slider.

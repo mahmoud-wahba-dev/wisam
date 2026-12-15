@@ -1,4 +1,7 @@
+import { useEffect } from "react";
+import { useLocation } from "react-router";
 import SectionPage from "@/pages/section/SectionPage";
+import { cn } from "@/lib/utils";
 // Parked with «منتجات أخرى». Data and images stay in src/data/products.js.
 // import { products } from "@/data/products";
 import { trainingBags, trainingBagsIntro } from "@/data/trainingBags";
@@ -6,14 +9,18 @@ import { cldImage } from "@/lib/cloudinary";
 import { CardBody, CardContainer, CardItem } from "@/componets/ui/3d-card";
 // import { ProductPrice } from "@/componets/ui/ProductPrice";
 
-const BagCard = ({ bag }) => {
+const BagCard = ({ bag, highlighted }) => {
   const cover = bag.cover ? cldImage(bag.cover, "cover") : null;
 
   return (
     <CardContainer className="h-full">
       <CardBody
         as="article"
-        className="flex w-full flex-col rounded-3xl bg-white text-secondary shadow-lg shadow-black/15"
+        id={bag.id}
+        className={cn(
+          "flex w-full scroll-mt-32 flex-col rounded-3xl bg-white text-secondary shadow-lg shadow-black/15 transition-shadow duration-500",
+          highlighted && "outline-4 outline-offset-4 outline-primary"
+        )}
       >
         <CardItem
           translateZ={40}
@@ -64,6 +71,17 @@ const BagCard = ({ bag }) => {
 };
 
 const Products = () => {
+  const { hash } = useLocation();
+  const activeId = hash ? decodeURIComponent(hash.slice(1)) : null;
+
+  useEffect(() => {
+    if (!activeId) return;
+    const target = document.getElementById(activeId);
+    if (!target) return;
+    const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    target.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+  }, [activeId]);
+
   return (
     <SectionPage
       section="منتجاتنا"
@@ -80,7 +98,7 @@ const Products = () => {
 
         <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {trainingBags.map((bag) => (
-            <BagCard key={bag.id} bag={bag} />
+            <BagCard key={bag.id} bag={bag} highlighted={bag.id === activeId} />
           ))}
         </div>
       </section>

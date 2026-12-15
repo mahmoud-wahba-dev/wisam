@@ -111,12 +111,12 @@ const Marafeqna = () => {
             </span>
             <h2 className={`${enter} mt-3 text-4xl font-bold sm:text-5xl`}>برامجنا</h2>
             <span className="mt-4 block h-1 w-16 rounded-full bg-primary" />
-            <p
+            {/* <p
               style={{ animationDelay: "100ms" }}
               className={`${enter} mt-5 text-base leading-loose text-white/80 sm:text-lg`}
             >
               {PROGRAMS_INTRO}
-            </p>
+            </p> */}
           </div>
 
           <Link
