@@ -60,21 +60,23 @@ export const navSections = [
     label: "الحوكمة",
     basePath: "/governance",
     pages: [
-      { label: "  اللوائح و السياسات", slug: "policies-and-regulations" },
-
-      { label: "الافصاح", slug: "legal-documents" },
-
-      { label: "الاستثمار", slug: "committees" },
+      { label: "الوثائق الرسمية", slug: "official-documents" },
+      { label: "السياسات", slug: "policies" },
+      { label: "اللوائح", slug: "regulations" },
+      { label: "الإجراءات", slug: "procedures" },
+      { label: "الإفصاح", slug: "disclosure" },
+      { label: "الاستثمار", slug: "investment" },
       { label: "القوائم المالية", slug: "financial-statements" },
-      { label: "المحاضر والتوصيات", slug: "minutes-and-recommendations" },
       {
         label: "قياس الرضا",
         slug: "satisfaction",
         children: [
-          { label: "قياس رضا المستفيدين", slug: "beneficiaries", page: "beneficiary-satisfaction" },
           { label: "قياس رضا العاملين", slug: "employees", page: "staff-satisfaction" },
+          { label: "قياس رضا المستفيدين", slug: "beneficiaries", page: "beneficiary-satisfaction" },
+          { label: "تقرير قياس الرضا (العاملين والمستفيدين)", slug: "satisfaction-report" },
         ],
       },
+      { label: "الخطط", slug: "plans" },
     ],
   },
   {

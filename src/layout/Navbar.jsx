@@ -3,6 +3,12 @@ import logo from "@/assets/imgs/logo-nav-removebg.webp";
 import { Link } from "react-router";
 import { ChevronLeft, ShoppingCart, Users } from "lucide-react";
 import { navSections } from "@/data/siteNav";
+import {
+  OUR_PROGRAMS_PATH,
+  PROGRAMS_INTRO,
+  programs,
+  programPath,
+} from "@/data/ourPrograms";
 import navAbout from "@/assets/imgs/nav/about.svg";
 import navBook from "@/assets/imgs/nav/book.svg";
 import navContacts from "@/assets/imgs/nav/contacts.svg";
@@ -384,98 +390,161 @@ const Navbar = () => {
                 </h2>
               </div>
 
-              {/* Top-level items. One with children opens its sub-list: in
-                  the next column on desktop, inline underneath on mobile. */}
-              <div className="relative lg:col-span-1 lg:border-e lg:border-white/10 lg:ps-8">
-                <ul className="space-y-4 sm:space-y-5">
-                  {navMenus[activeMenu].map((item, index) => {
-                    const expanded = activeSub?.label === item.label;
-                    // The entrance animation sits on the trigger, not the <li>:
-                    // a transform there would trap the absolute sub-list.
-                    const triggerProps = {
-                      style: { animationDelay: `${index * 45}ms` },
-                      className: `menu-item-in flex w-full items-center justify-between gap-2
-                        text-start text-base transition-colors hover:text-primary
-                        motion-reduce:animate-none sm:text-lg
-                        ${expanded ? "text-primary" : "text-white/80"}`,
-                      onPointerEnter: (e) => hoverSub(e, item),
-                    };
+              {activeMenu === "برامجنا" ? (
+                <>
+                  <div className="lg:col-span-1 lg:border-e lg:border-white/10 lg:px-8">
+                    <p
+                      style={{ animationDelay: "45ms" }}
+                      className="menu-item-in text-base leading-loose text-white/70 motion-reduce:animate-none"
+                    >
+                      {PROGRAMS_INTRO}
+                    </p>
+                    <Link
+                      to={OUR_PROGRAMS_PATH}
+                      onClick={closeMenu}
+                      style={{ animationDelay: "90ms" }}
+                      className="menu-item-in mt-6 inline-flex items-center gap-2 text-base font-semibold
+                        text-white/80 transition-colors hover:text-primary motion-reduce:animate-none sm:text-lg"
+                    >
+                      كل البرامج
+                      <ChevronLeft className="size-4" aria-hidden="true" />
+                    </Link>
+                  </div>
 
-                    return (
-                      <li key={item.label}>
-                        {item.children ? (
-                          <>
-                            <button
-                              type="button"
-                              {...triggerProps}
-                              aria-expanded={expanded}
-                              onPointerDown={(e) => {
-                                pressPointer.current = e.pointerType;
-                              }}
-                              onClick={() => pressParent(item)}
-                            >
-                              {item.label}
-                              <ChevronLeft
-                                className={`size-4 shrink-0 opacity-60 transition-transform duration-300
-                                  ${expanded ? "max-lg:-rotate-90" : ""}`}
-                                aria-hidden="true"
-                              />
-                            </button>
-
-                            {expanded && (
-                              // At lg, `top-0 start-full` places the list at
-                              // the head of the third column.
-                              <ul
-                                onPointerEnter={keepSub}
-                                className="mt-4 space-y-4 border-s border-primary/40 ps-5 sm:space-y-5
-                                  lg:absolute lg:start-full lg:top-0 lg:mt-0 lg:w-full lg:border-s-0 lg:ps-8"
-                              >
-                                {item.children.map((child, childIndex) => (
-                                  <li
-                                    key={child.label}
-                                    style={{
-                                      animationDelay: `${childIndex * 45}ms`,
-                                    }}
-                                    className="menu-item-in motion-reduce:animate-none"
-                                  >
-                                    <Link
-                                      to={child.to}
-                                      onClick={closeMenu}
-                                      className="block text-base text-white/80 transition-colors
-                                        hover:text-primary sm:text-lg"
-                                    >
-                                      {child.label}
-                                    </Link>
-                                  </li>
-                                ))}
-                              </ul>
-                            )}
-                          </>
-                        ) : (
+                  {/* Program tiles: outlined squares that fill orange on hover */}
+                  <ul
+                    className="grid auto-rows-fr grid-cols-2 gap-4 sm:grid-cols-3 lg:col-span-2
+                      lg:grid-cols-[repeat(3,9rem)] lg:gap-5 lg:ps-8"
+                  >
+                    {programs.map((program, i) => {
+                      const Icon = program.icon;
+                      return (
+                        <li
+                          key={program.slug}
+                          style={{ animationDelay: `${120 + i * 45}ms` }}
+                          className="menu-item-in motion-reduce:animate-none"
+                        >
                           <Link
-                            to={item.to}
-                            {...triggerProps}
-                            onFocus={() => showSub(null)}
+                            to={programPath(program)}
                             onClick={closeMenu}
+                            className="group flex h-full min-h-32 flex-col justify-between gap-3 rounded-[1.75rem]
+                              border-2 border-white/30 p-4 text-white
+                              transition-[background-color,border-color,color,translate] duration-300 ease-out
+                              hover:-translate-y-1 hover:border-primary hover:bg-primary hover:text-secondary
+                              focus-visible:border-primary focus-visible:outline-none
+                              motion-reduce:transition-colors motion-reduce:hover:translate-y-0 lg:min-h-36"
                           >
-                            {item.label}
+                            <Icon
+                              className="size-8 self-start text-white/85 transition-colors duration-300
+                                group-hover:text-secondary"
+                              strokeWidth={1.25}
+                              aria-hidden="true"
+                            />
+                            <span className="text-sm font-bold leading-snug">
+                              {program.name}
+                            </span>
                           </Link>
-                        )}
-                      </li>
-                    );
-                  })}
-                </ul>
-              </div>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </>
+              ) : (
+                <>
+                  {/* Top-level items. One with children opens its sub-list: in
+                      the next column on desktop, inline underneath on mobile. */}
+                  <div className="relative lg:col-span-1 lg:border-e lg:border-white/10 lg:ps-8">
+                    <ul className="space-y-4 sm:space-y-5">
+                      {navMenus[activeMenu].map((item, index) => {
+                        const expanded = activeSub?.label === item.label;
+                        // The entrance animation sits on the trigger, not the <li>:
+                        // a transform there would trap the absolute sub-list.
+                        const triggerProps = {
+                          style: { animationDelay: `${index * 45}ms` },
+                          className: `menu-item-in flex w-full items-center justify-between gap-2
+                            text-start text-base transition-colors hover:text-primary
+                            motion-reduce:animate-none sm:text-lg
+                            ${expanded ? "text-primary" : "text-white/80"}`,
+                          onPointerEnter: (e) => hoverSub(e, item),
+                        };
 
-              {/* Empty columns: the third one hosts the desktop sub-list. */}
-              <div
-                className="hidden lg:col-span-1 lg:block lg:border-e lg:border-white/10"
-                aria-hidden="true"
-              />
-              <div
-                className="hidden lg:col-span-1 lg:block"
-                aria-hidden="true"
-              />
+                        return (
+                          <li key={item.label}>
+                            {item.children ? (
+                              <>
+                                <button
+                                  type="button"
+                                  {...triggerProps}
+                                  aria-expanded={expanded}
+                                  onPointerDown={(e) => {
+                                    pressPointer.current = e.pointerType;
+                                  }}
+                                  onClick={() => pressParent(item)}
+                                >
+                                  {item.label}
+                                  <ChevronLeft
+                                    className={`size-4 shrink-0 opacity-60 transition-transform duration-300
+                                      ${expanded ? "max-lg:-rotate-90" : ""}`}
+                                    aria-hidden="true"
+                                  />
+                                </button>
+
+                                {expanded && (
+                                  // At lg, `top-0 start-full` places the list at
+                                  // the head of the third column.
+                                  <ul
+                                    onPointerEnter={keepSub}
+                                    className="mt-4 space-y-4 border-s border-primary/40 ps-5 sm:space-y-5
+                                      lg:absolute lg:start-full lg:top-0 lg:mt-0 lg:w-full lg:border-s-0 lg:ps-8"
+                                  >
+                                    {item.children.map((child, childIndex) => (
+                                      <li
+                                        key={child.label}
+                                        style={{
+                                          animationDelay: `${childIndex * 45}ms`,
+                                        }}
+                                        className="menu-item-in motion-reduce:animate-none"
+                                      >
+                                        <Link
+                                          to={child.to}
+                                          onClick={closeMenu}
+                                          className="block text-base text-white/80 transition-colors
+                                            hover:text-primary sm:text-lg"
+                                        >
+                                          {child.label}
+                                        </Link>
+                                      </li>
+                                    ))}
+                                  </ul>
+                                )}
+                              </>
+                            ) : (
+                              <Link
+                                to={item.to}
+                                {...triggerProps}
+                                onFocus={() => showSub(null)}
+                                onClick={closeMenu}
+                              >
+                                {item.label}
+                              </Link>
+                            )}
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </div>
+
+                  {/* Empty columns: the third one hosts the desktop sub-list. */}
+                  <div
+                    className="hidden lg:col-span-1 lg:block lg:border-e lg:border-white/10"
+                    aria-hidden="true"
+                  />
+                  <div
+                    className="hidden lg:col-span-1 lg:block"
+                    aria-hidden="true"
+                  />
+                </>
+              )}
             </div>
           )}
         </div>
