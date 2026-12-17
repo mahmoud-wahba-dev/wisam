@@ -61,10 +61,11 @@ export const navSections = [
     basePath: "/governance",
     pages: [
       { label: "الوثائق الرسمية", slug: "official-documents" },
-      { label: "السياسات", slug: "policies" },
-      { label: "اللوائح", slug: "regulations" },
-      { label: "الإجراءات", slug: "procedures" },
-      { label: "الإفصاح", slug: "disclosure" },
+      { label: "السياسات", slug: "policies", page: "governance-policies" },
+      { label: "اللوائح", slug: "regulations", page: "governance-regulations" },
+      { label: "الإجراءات", slug: "procedures", page: "governance-procedures" },
+      { label: "المواثيق", slug: "charters", page: "governance-charters" },
+      { label: "الإفصاح", slug: "disclosure", page: "governance-disclosure" },
       { label: "الاستثمار", slug: "investment" },
       { label: "القوائم المالية", slug: "financial-statements" },
       {

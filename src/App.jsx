@@ -35,6 +35,13 @@ const OurProgramsPage = lazy(() => import("@/pages/programs/OurProgramsPage"));
 const ProgramPage = lazy(() => import("@/pages/programs/ProgramPage"));
 const BeneficiarySatisfaction = lazy(() => import("@/pages/governance/BeneficiarySatisfaction"));
 const StaffSatisfaction = lazy(() => import("@/pages/governance/StaffSatisfaction"));
+const GovernanceDocuments = lazy(() => import("@/pages/governance/GovernanceDocuments"));
+
+// One shared page per governance documents folder (see src/data/governance.js).
+const governancePage = (category) => {
+  const Page = () => <GovernanceDocuments category={category} />;
+  return Page;
+};
 
 // Megamenu entries that have a richer page than the shared placeholder.
 const specialPages = {
@@ -58,6 +65,11 @@ const specialPages = {
   careers: Careers,
   "beneficiary-satisfaction": BeneficiarySatisfaction,
   "staff-satisfaction": StaffSatisfaction,
+  "governance-policies": governancePage("policies"),
+  "governance-regulations": governancePage("regulations"),
+  "governance-procedures": governancePage("procedures"),
+  "governance-charters": governancePage("charters"),
+  "governance-disclosure": governancePage("disclosure"),
 };
 
 const pageElement = (page, fallback) => {
