@@ -13,8 +13,11 @@ const ProgramDetail = lazy(() => import("@/pages/programs/ProgramDetail"));
 const Products = lazy(() => import("@/pages/products/Products"));
 const Memberships = lazy(() => import("@/pages/memberships/Memberships"));
 const Join = lazy(() => import("@/pages/join/Join"));
+const MediaCenterPage = lazy(() => import("@/pages/media/MediaCenterPage"));
 const NewsPage = lazy(() => import("@/pages/media/NewsPage"));
 const NewsDetail = lazy(() => import("@/pages/media/NewsDetail"));
+const PhotosPage = lazy(() => import("@/pages/media/PhotosPage"));
+const VideosPage = lazy(() => import("@/pages/media/VideosPage"));
 const VisitUs = lazy(() => import("@/pages/contact/VisitUs"));
 const ShareFeedback = lazy(() => import("@/pages/contact/ShareFeedback"));
 const ContactUs = lazy(() => import("@/pages/contact/ContactUs"));
@@ -56,7 +59,6 @@ const specialPages = {
   profile: AssociationProfile,
   "our-programs": OurProgramsPage,
   program: ProgramPage,
-  news: NewsPage,
   visit: VisitUs,
   feedback: ShareFeedback,
   "contact-us": ContactUs,
@@ -83,7 +85,7 @@ const pageElement = (page, fallback) => {
 // children has no page of its own and redirects to its first child.
 // A section or entry with its own `page` renders it directly instead of
 // redirecting (used by "برامجنا", whose root is the programs page).
-const navRoutes = navSections.flatMap(
+const navRoutes = navSections.filter((s) => s.basePath !== "/media-center").flatMap(
   ({ label: section, basePath, page: sectionPage, pages }) => [
   {
     path: basePath,
@@ -151,6 +153,16 @@ const router = createBrowserRouter([
           {
             path: "/join",
             element: <Join />,
+          },
+          {
+            path: "/media-center",
+            element: <MediaCenterPage />,
+            children: [
+              { index: true, element: <Navigate to="photos" replace /> },
+              { path: "news", element: <NewsPage /> },
+              { path: "photos", element: <PhotosPage /> },
+              { path: "videos", element: <VideosPage /> },
+            ],
           },
           {
             path: "/media-center/news/:id",

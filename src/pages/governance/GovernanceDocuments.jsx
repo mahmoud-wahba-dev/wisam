@@ -1,10 +1,12 @@
-import { useRef, useState } from "react";
+import { lazy, Suspense, useRef, useState } from "react";
 import { useSearchParams } from "react-router";
 import { motion, MotionConfig, useReducedMotion } from "motion/react";
 import { Download, ExternalLink, FileText, Search } from "lucide-react";
 import { getGovernanceDocs, governanceCategories } from "@/data/governance";
 import AboutHero from "@/pages/about/components/AboutHero";
 import { EASE, reveal, stagger } from "@/pages/about/components/motion";
+
+const PdfFlipBook = lazy(() => import("./components/PdfFlipBook"));
 
 const SEARCH_THRESHOLD = 6;
 
@@ -69,62 +71,104 @@ const DocButton = ({ doc, active, onSelect }) => (
   </motion.li>
 );
 
-const Viewer = ({ doc, category }) => (
+const ViewerHeader = ({ doc, category }) => (
+  <div className="flex flex-wrap items-center justify-between gap-4 p-4 sm:p-5">
+    <div className="flex min-w-0 items-center gap-3">
+      <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary">
+        <FileText className="size-5" strokeWidth={1.8} aria-hidden="true" />
+      </span>
+      <div className="min-w-0">
+        <p className="text-xs text-secondary/60">
+          {category}
+          {doc.code && (
+            <>
+              {" · "}
+              <span dir="ltr">{doc.code}</span>
+            </>
+          )}
+        </p>
+        <h2 className="text-base font-bold leading-snug text-secondary sm:text-lg">
+          {doc.title}
+        </h2>
+      </div>
+    </div>
+
+    <div className="flex flex-wrap gap-2">
+      <a
+        href={doc.file}
+        target="_blank"
+        rel="noreferrer"
+        className="btn btn-outline btn-sm whitespace-nowrap rounded-full px-4"
+      >
+        <ExternalLink className="size-4" aria-hidden="true" />
+        فتح في نافذة جديدة
+      </a>
+      <a
+        href={doc.file}
+        download={`${doc.title}.pdf`}
+        className="btn btn-primary btn-sm whitespace-nowrap rounded-full px-4"
+      >
+        <Download className="size-4" aria-hidden="true" />
+        تحميل
+      </a>
+    </div>
+  </div>
+
+);
+
+const PdfFrame = ({ doc }) => (
+  <iframe
+    src={`${doc.file}#view=FitH`}
+    title={doc.title}
+    className="h-[70vh] min-h-[520px] w-full rounded-xl bg-base-100"
+  />
+);
+
+const ViewerCard = ({ children }) => (
   <div className="overflow-hidden rounded-box border border-base-300 bg-base-100 shadow-xl shadow-secondary/5">
-    <div className="flex flex-wrap items-center justify-between gap-4 p-4 sm:p-5">
-      <div className="flex min-w-0 items-center gap-3">
-        <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary">
-          <FileText className="size-5" strokeWidth={1.8} aria-hidden="true" />
-        </span>
-        <div className="min-w-0">
-          <p className="text-xs text-secondary/60">
-            {category}
-            {doc.code && (
-              <>
-                {" · "}
-                <span dir="ltr">{doc.code}</span>
-              </>
-            )}
-          </p>
-          <h2 className="text-base font-bold leading-snug text-secondary sm:text-lg">
-            {doc.title}
-          </h2>
-        </div>
-      </div>
-
-      <div className="flex flex-wrap gap-2">
-        <a
-          href={doc.file}
-          target="_blank"
-          rel="noreferrer"
-          className="btn btn-outline btn-sm whitespace-nowrap rounded-full px-4"
-        >
-          <ExternalLink className="size-4" aria-hidden="true" />
-          فتح في نافذة جديدة
-        </a>
-        <a
-          href={doc.file}
-          download={`${doc.title}.pdf`}
-          className="btn btn-primary btn-sm whitespace-nowrap rounded-full px-4"
-        >
-          <Download className="size-4" aria-hidden="true" />
-          تحميل
-        </a>
-      </div>
-    </div>
-
-    <div className="bg-base-300/40 p-2 pt-0 sm:p-3 sm:pt-0">
-      <iframe
-        src={`${doc.file}#view=FitH`}
-        title={doc.title}
-        className="h-[70vh] min-h-[520px] w-full rounded-xl bg-base-100"
-      />
-    </div>
+    {children}
   </div>
 );
 
+const Viewer = ({ doc, category }) => (
+  <ViewerCard>
+    <ViewerHeader doc={doc} category={category} />
+    <div className="bg-base-300/40 p-2 pt-0 sm:p-3 sm:pt-0">
+      <PdfFrame doc={doc} />
+    </div>
+  </ViewerCard>
+);
+
+const BookSkeleton = () => (
+  <div className="grid min-h-[420px] place-items-center rounded-xl bg-secondary text-white/70">
+    <span className="loading loading-dots loading-md text-primary" aria-label="جارٍ تحميل الكتاب" />
+  </div>
+);
+
+// Flip-book version of the viewer. Falls back to the browser's PDF viewer if
+// pdf.js cannot open the file.
+const BookViewer = ({ doc, category }) => {
+  const [failed, setFailed] = useState(false);
+
+  return (
+    <ViewerCard>
+      <ViewerHeader doc={doc} category={category} />
+      <div className="p-2 pt-0 sm:p-3 sm:pt-0">
+        {failed ? (
+          <PdfFrame doc={doc} />
+        ) : (
+          <Suspense fallback={<BookSkeleton />}>
+            <PdfFlipBook file={doc.file} title={doc.title} onError={() => setFailed(true)} />
+          </Suspense>
+        )}
+      </div>
+    </ViewerCard>
+  );
+};
+
 const GovernanceDocuments = ({ category }) => {
-  const { title, intro } = governanceCategories[category];
+  const { title, intro, viewer } = governanceCategories[category];
+  const isBook = viewer === "book";
   const docs = getGovernanceDocs(category);
   const [searchParams, setSearchParams] = useSearchParams();
   const [query, setQuery] = useState("");
@@ -144,8 +188,9 @@ const GovernanceDocuments = ({ category }) => {
 
   const select = (doc) => {
     setSearchParams({ doc: doc.id }, { replace: true, preventScrollReset: true });
-    // On narrow screens the viewer sits below the list: bring it into view.
-    if (!window.matchMedia("(min-width: 1024px)").matches) {
+    // When the viewer sits below the list (book layout, or narrow screens),
+    // bring it into view.
+    if (isBook || !window.matchMedia("(min-width: 1024px)").matches) {
       viewerRef.current?.scrollIntoView({
         behavior: reduceMotion ? "auto" : "smooth",
         block: "start",
@@ -178,8 +223,12 @@ const GovernanceDocuments = ({ category }) => {
             </p>
           ) : (
             <>
-              <div className="mt-6 grid gap-6 lg:grid-cols-[320px_1fr] lg:items-start">
-                <aside className="lg:sticky lg:top-28">
+              <div
+                className={`mt-6 grid gap-6 ${
+                  isBook ? "" : "lg:grid-cols-[320px_1fr] lg:items-start"
+                }`}
+              >
+                <aside className={isBook ? "" : "lg:sticky lg:top-28"}>
                   {docs.length > SEARCH_THRESHOLD && (
                     <label className="input mb-3 w-full rounded-full border-base-300 bg-base-100">
                       <Search className="size-4 text-secondary/50" aria-hidden="true" />
@@ -199,8 +248,11 @@ const GovernanceDocuments = ({ category }) => {
                     initial="hidden"
                     whileInView="visible"
                     viewport={{ once: true, amount: 0.1 }}
-                    className="grid gap-3 sm:grid-cols-2 lg:max-h-[calc(100vh-13rem)] lg:grid-cols-1
-                      lg:overflow-y-auto lg:p-1 lg:pe-2"
+                    className={`grid gap-3 sm:grid-cols-2 ${
+                      isBook
+                        ? "lg:grid-cols-3"
+                        : "lg:max-h-[calc(100vh-13rem)] lg:grid-cols-1 lg:overflow-y-auto lg:p-1 lg:pe-2"
+                    }`}
                   >
                     {visible.map((doc) => (
                       <DocButton
@@ -227,7 +279,11 @@ const GovernanceDocuments = ({ category }) => {
                   transition={{ duration: 0.4, ease: EASE }}
                   className="min-w-0 scroll-mt-28"
                 >
-                  <Viewer doc={active} category={title} />
+                  {isBook ? (
+                    <BookViewer doc={active} category={title} />
+                  ) : (
+                    <Viewer doc={active} category={title} />
+                  )}
                 </motion.div>
               </div>
 

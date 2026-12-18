@@ -123,9 +123,8 @@ export const navSections = [
     label: "المركز الإعلامي",
     basePath: "/media-center",
     pages: [
-      { label: "المركز الاعلامي", slug: "news", page: "news" },
-      // { label: "جمال اللقطة | صور", slug: "photos" },
-      // { label: "روعة اللحظة | فديو", slug: "videos" },
+      { label: "شواهد (صور)", slug: "photos", page: "photos" },
+      { label: "مشاهد (فيديو)", slug: "videos", page: "videos" },
     ],
   },
   {
