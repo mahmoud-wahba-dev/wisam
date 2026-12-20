@@ -60,7 +60,7 @@ export const navSections = [
     label: "الحوكمة",
     basePath: "/governance",
     pages: [
-      { label: "الوثائق الرسمية", slug: "official-documents" },
+      { label: "الوثائق الرسمية", slug: "official-documents", page: "governance-official-documents" },
       { label: "السياسات", slug: "policies", page: "governance-policies" },
       { label: "اللوائح", slug: "regulations", page: "governance-regulations" },
       { label: "الإجراءات", slug: "procedures", page: "governance-procedures" },

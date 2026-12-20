@@ -81,8 +81,8 @@ const News = () => {
                       {item.title}
                     </h3>
 
-                    <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-white/75">
-                      {item.excerpt}
+                    <p className="mt-3 line-clamp-2 text-sm leading-relaxed text-white/75">
+                      {item.body?.[0] ?? item.excerpt}
                     </p>
 
                     <p className="mt-auto pt-6 text-sm font-semibold text-white/80">

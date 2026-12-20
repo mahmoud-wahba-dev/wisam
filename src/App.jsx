@@ -72,6 +72,7 @@ const specialPages = {
   "governance-procedures": governancePage("procedures"),
   "governance-charters": governancePage("charters"),
   "governance-disclosure": governancePage("disclosure"),
+  "governance-official-documents": governancePage("official-documents"),
 };
 
 const pageElement = (page, fallback) => {
