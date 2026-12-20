@@ -1,21 +1,22 @@
-import { Film } from "lucide-react";
+import youtubeVideos from "@/data/youtubeVideos.json";
+import { YOUTUBE_CHANNEL_LABEL, YOUTUBE_CHANNEL_URL } from "@/data/todaySlider";
+import MediaHero from "./components/MediaHero";
+import ProgramAlbums from "./components/ProgramAlbums";
 
-const VideosPage = () => {
-  return (
-    <div className="mt-10 max-w-2xl rounded-4xl bg-white/10 p-6 backdrop-blur-sm sm:p-8">
-      <span className="grid size-12 place-items-center rounded-full bg-primary/10 text-primary">
-        <Film className="size-6" strokeWidth={1.8} aria-hidden="true" />
-      </span>
+const heroImages = youtubeVideos.slice(0, 18).map((v) => ({ src: v.thumb }));
 
-      <h2 className="mt-5 text-2xl font-extrabold leading-snug">
-        مشاهد (فيديو)
-      </h2>
-      <p className="mt-3 text-sm leading-relaxed text-white/70">
-        نعمل على تجهيز قسم الفيديو. ترقبوا مقاطع توثيقية لأبرز فعاليات
-        وبرامج الجمعية.
-      </p>
-    </div>
-  );
-};
+const VideosPage = () => (
+  <>
+    <MediaHero
+      images={heroImages}
+      breadcrumbLabel="مشاهد"
+      title="مشاهدُ تروي الأثر"
+      subtitle="لحظات مرئية من برامج جمعيتكم تحكي قصص الإنجاز والنجاح"
+      ctaLabel={YOUTUBE_CHANNEL_LABEL}
+      ctaHref={YOUTUBE_CHANNEL_URL}
+    />
+    <ProgramAlbums />
+  </>
+);
 
 export default VideosPage;

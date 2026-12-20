@@ -3,7 +3,6 @@ import { Link } from "react-router";
 import { ArrowLeft } from "lucide-react";
 import {
   OUR_PROGRAMS_PATH,
-  PROGRAMS_INTRO,
   featuredPrograms,
   programPath,
 } from "@/data/ourPrograms";

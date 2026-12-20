@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import logo from "@/assets/imgs/logo-nav-removebg.webp";
 import { Link } from "react-router";
-import { ChevronLeft, ShoppingCart, Users } from "lucide-react";
+import { ChevronLeft, Users } from "lucide-react";
 import { navSections } from "@/data/siteNav";
 import {
   OUR_PROGRAMS_PATH,

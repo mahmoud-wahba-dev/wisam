@@ -41,4 +41,7 @@ export const IMAGE_PRESETS = {
   // Story timeline photo. The frame is tall, so Cloudinary crops to 4:5 and
   // keeps the people in view.
   story: { widths: [480, 760, 960], ratio: "4:5" },
+  // Tall posters in the moving photo wall of the media center hero. The
+  // posters are at most 208px wide, so two small widths are enough.
+  poster: { widths: [240, 420], ratio: "2:3" },
 };

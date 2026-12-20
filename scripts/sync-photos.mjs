@@ -19,6 +19,7 @@ import { v2 as cloudinary } from "cloudinary";
 import { writeFileSync } from "fs";
 import { fileURLToPath } from "url";
 import { dirname, resolve } from "path";
+import { HERO_SLUG, MEDIA_FOLDERS } from "./media-center-folders.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const OUT = resolve(__dirname, "../src/data/programPhotosData.json");
@@ -37,7 +38,9 @@ cloudinary.config({
   api_secret: process.env.CLOUDINARY_API_SECRET,
 });
 
-// Map Cloudinary asset_folder → program slug
+// Map Cloudinary asset_folder → album slug. Several folders can share a slug:
+// their photos are combined, in this order. The first photo of the first
+// folder is the album's cover.
 const FOLDERS = {
   "wissam/صور قادر": "qader",
   "wissam/صور نادي وسام الصيفي": "summer-club",
@@ -46,7 +49,14 @@ const FOLDERS = {
   "wissam/news/dawry-abtal-wissam": "champions-league",
   "wissam/news/nady-wissam-elramadany": "ramadan-club",
   "wissam/صور نادي مبادر الرمضاني": "mubadir",
+  // Media center folders (scripts/media-center-folders.mjs), except the hero set.
+  ...Object.fromEntries(
+    MEDIA_FOLDERS.filter((f) => f.slug !== HERO_SLUG).map((f) => [f.cloud, f.slug]),
+  ),
 };
+
+// Photos for the hero wall on /media-center/photos, written under "hero".
+const HERO_FOLDERS = MEDIA_FOLDERS.filter((f) => f.slug === HERO_SLUG).map((f) => f.cloud);
 
 const toPhoto = (r) => ({
   id: r.public_id,
@@ -76,15 +86,12 @@ async function fetchByFolder(folder) {
 console.log("Fetching from Cloudinary…");
 
 const covers = {};
-const byTag = {
-  qader: [],
-  "summer-club": [],
-  rawah: [],
-  durub: [],
-  "champions-league": [],
-  "ramadan-club": [],
-  "mubadir": [],
-};
+const byTag = Object.fromEntries(Object.values(FOLDERS).map((slug) => [slug, []]));
+const hero = [];
+
+// One failed folder must not wipe its photos from the site, so stop before
+// writing anything.
+let failed = false;
 
 for (const [folder, slug] of Object.entries(FOLDERS)) {
   let resources;
@@ -92,18 +99,35 @@ for (const [folder, slug] of Object.entries(FOLDERS)) {
     resources = await fetchByFolder(folder);
   } catch (err) {
     console.warn(`  folder "${folder}" — error: ${err.message}`);
+    failed = true;
     continue;
   }
 
-  byTag[slug] = resources.map(toPhoto);
-  if (byTag[slug].length > 0) {
+  byTag[slug].push(...resources.map(toPhoto));
+  if (!covers[slug] && byTag[slug].length > 0) {
     covers[slug] = byTag[slug][0]; // first photo alphabetically = cover
   }
-  console.log(`  ${folder}: ${byTag[slug].length} photo(s)`);
+  console.log(`  ${folder} → ${slug}: ${resources.length} photo(s)`);
+}
+
+for (const folder of HERO_FOLDERS) {
+  try {
+    const resources = await fetchByFolder(folder);
+    hero.push(...resources.map(toPhoto));
+    console.log(`  ${folder} → hero: ${resources.length} photo(s)`);
+  } catch (err) {
+    console.warn(`  folder "${folder}" — error: ${err.message}`);
+    failed = true;
+  }
+}
+
+if (failed) {
+  console.error("\nSome folders failed, so programPhotosData.json was not changed. Re-run to retry.");
+  process.exit(1);
 }
 
 console.log(`  covers: ${Object.keys(covers).join(", ") || "(none)"}`);
 
-writeFileSync(OUT, JSON.stringify({ covers, byTag }, null, 2));
+writeFileSync(OUT, JSON.stringify({ covers, byTag, hero }, null, 2));
 console.log(`\nWrote ${OUT}`);
 console.log("Done — run npm run dev to see the photos.");

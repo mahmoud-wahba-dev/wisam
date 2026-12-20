@@ -11,6 +11,7 @@
     "preview": "vite preview",
     "sync-photos": "node --env-file=.env.local scripts/sync-photos.mjs",
     "upload-photos": "node --env-file=.env.local scripts/compress-upload.mjs",
+    "upload-media-center": "node --env-file=.env.local scripts/upload-media-center.mjs",
     "sync-videos": "node --env-file-if-exists=.env.local scripts/sync-videos.mjs"
   },
   "dependencies": {

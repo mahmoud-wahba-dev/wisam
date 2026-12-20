@@ -356,3 +356,10 @@
 [dir="ltr"] .select-field {
   background-position: right 1.1rem center;
 }
+
+/* Tilted image wall: each column holds two copies of its posters with a 1rem gap, so -50% minus half the gap loops seamlessly. */
+@keyframes scroll-col {
+  to {
+    transform: translateY(calc(-50% - 0.5rem));
+  }
+}

@@ -1,21 +1,30 @@
-import { Camera } from "lucide-react";
+import photosData from "@/data/programPhotosData.json";
+import { cldImage } from "@/lib/cloudinary";
+import MediaHero from "./components/MediaHero";
+import ProgramAlbums from "./components/ProgramAlbums";
 
-const PhotosPage = () => {
-  return (
-    <div className="mt-10 max-w-2xl rounded-4xl bg-white/10 p-6 backdrop-blur-sm sm:p-8">
-      <span className="grid size-12 place-items-center rounded-full bg-primary/10 text-primary">
-        <Camera className="size-6" strokeWidth={1.8} aria-hidden="true" />
-      </span>
+// The «أفضل الصور» set (npm run sync-photos), cropped to tall posters. Until
+// that set is uploaded, a few photos from each album stand in.
+const HERO_FALLBACK_PER_ALBUM = 4;
+const heroPhotos = photosData.hero?.length
+  ? photosData.hero
+  : Object.values(photosData.byTag).flatMap((photos) =>
+      photos.slice(0, HERO_FALLBACK_PER_ALBUM),
+    );
+const heroImages = heroPhotos.map((photo) => cldImage(photo, "poster"));
 
-      <h2 className="mt-5 text-2xl font-extrabold leading-snug">
-        شواهد (صور)
-      </h2>
-      <p className="mt-3 text-sm leading-relaxed text-white/70">
-        نعمل على تجهيز معرض الصور. ترقبوا مجموعة من اللقطات المميزة لأنشطة
-        وفعاليات الجمعية.
-      </p>
-    </div>
-  );
-};
+const PhotosPage = () => (
+  <>
+    <MediaHero
+      images={heroImages}
+      breadcrumbLabel="شواهد"
+      title="شواهدُ تروي الأثر"
+      subtitle="شواهد تروي الأثر — لحظات من برامج جمعيتكم تحكي قصص الإنجاز والنجاح"
+      ctaLabel="تعرف على برامجنا"
+      ctaTo="/our-programs"
+    />
+    <ProgramAlbums />
+  </>
+);
 
 export default PhotosPage;
