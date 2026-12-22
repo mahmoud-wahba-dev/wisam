@@ -13,6 +13,31 @@ const STAT_CONFIG = [
   { key: "cost", label: "التكلفة المالية", unit: "ريال", Icon: Coins },
 ];
 
+const HIGHLIGHT_EASE = [0.22, 1, 0.36, 1];
+
+const highlightList = {
+  hidden: {},
+  show: {
+    transition: { staggerChildren: 0.05, delayChildren: 0.06 },
+  },
+};
+
+const highlightItem = {
+  hidden: { opacity: 0, y: 10 },
+  show: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.35, ease: HIGHLIGHT_EASE },
+  },
+};
+
+const programsCountLabel = (count) => {
+  if (count === 1) return "برنامج واحد";
+  if (count === 2) return "برنامجان";
+  if (count >= 3 && count <= 10) return `${count} برامج`;
+  return `${count} برنامج`;
+};
+
 const HappenNow = () => {
   const reduceMotion = useReducedMotion();
   const [activeIdx, setActiveIdx] = useState(0);
@@ -218,21 +243,44 @@ const HappenNow = () => {
               </div>
 
               {/* Notable programs */}
-              <div className="mt-8 rounded-2xl bg-white/5 p-5 sm:mt-10 sm:p-6">
-                <div className="mb-4 flex items-center justify-center gap-2">
-                  <Target className="size-5 text-primary" strokeWidth={2} />
-                  <h4 className="text-base font-bold sm:text-lg">
+              <div className="mt-8 rounded-2xl border border-white/15 bg-white/10 p-5 backdrop-blur-sm sm:mt-10 sm:p-7">
+                <div className="mb-5 flex flex-wrap items-center justify-center gap-x-3 gap-y-2">
+                  <span className="grid size-10 place-items-center rounded-full bg-primary/20">
+                    <Target
+                      className="size-5 text-primary"
+                      strokeWidth={2}
+                      aria-hidden="true"
+                    />
+                  </span>
+                  <h4 className="text-lg font-bold sm:text-xl">
                     أبرز برامج {data.quarter}
                   </h4>
+                  <span className="rounded-full border border-primary/40 bg-primary/15 px-3 py-1 text-sm font-bold text-amber-light tabular-nums">
+                    {programsCountLabel(data.highlights.length)}
+                  </span>
                 </div>
-                <ul className="mx-auto grid max-w-2xl grid-cols-1 gap-x-8 gap-y-2 sm:grid-cols-2">
+                <motion.ul
+                  className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3"
+                  variants={reduceMotion ? undefined : highlightList}
+                  initial={reduceMotion ? false : "hidden"}
+                  animate="show"
+                >
                   {data.highlights.map((name) => (
-                    <li key={name} className="flex items-center gap-2.5">
-                      <span className="size-2 shrink-0 rounded-full bg-primary" />
-                      <span className="text-sm text-white/85">{name}</span>
-                    </li>
+                    <motion.li
+                      key={name}
+                      variants={reduceMotion ? undefined : highlightItem}
+                      className="flex min-h-14 items-center gap-3 rounded-xl border border-white/10 bg-secondary/35 px-3.5 py-3"
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="size-2.5 shrink-0 rounded-full bg-primary"
+                      />
+                      <span className="text-sm leading-snug font-medium text-white">
+                        {name}
+                      </span>
+                    </motion.li>
                   ))}
-                </ul>
+                </motion.ul>
               </div>
             </motion.div>
           </AnimatePresence>

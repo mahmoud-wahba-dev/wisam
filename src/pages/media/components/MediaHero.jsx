@@ -3,6 +3,7 @@ import { Camera, Film } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import Breadcrumbs from "@/componets/ui/Breadcrumbs";
 import TiltedImageWall from "./TiltedImageWall";
+import TiltedVideoWall from "./TiltedVideoWall";
 
 const tabs = [
   { label: "الشواهد (صور)", to: "/media-center/photos", icon: Camera },
@@ -11,6 +12,7 @@ const tabs = [
 
 const MediaHero = ({
   images,
+  videos,
   breadcrumbLabel,
   title,
   subtitle,
@@ -22,7 +24,7 @@ const MediaHero = ({
 
   return (
     <section className="relative min-h-[70vh] overflow-hidden bg-secondary pt-36 pb-16 text-white sm:pt-44 sm:pb-20">
-      <TiltedImageWall images={images} />
+      {videos?.length ? <TiltedVideoWall videos={videos} /> : <TiltedImageWall images={images} />}
 
       <div className="container relative">
         <Breadcrumbs items={["المركز الإعلامي", breadcrumbLabel]} />
