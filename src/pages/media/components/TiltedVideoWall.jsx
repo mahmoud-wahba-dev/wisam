@@ -6,8 +6,11 @@ const COLUMN_COUNT = 6;
 const MIN_PER_COLUMN = 5;
 const DURATIONS = [46, 38, 52, 34, 44, 40];
 const OFFSETS = ["0rem", "-6rem", "-2rem", "-9rem", "-4rem", "-7rem"];
-const MAX_PLAYERS = 6;
-const VISIBLE_RATIO = 0.35;
+// Three players is enough for motion on the wall without stalling scroll.
+const MAX_PLAYERS = 3;
+const START_RATIO = 0.2;
+const STOP_RATIO = 0.05;
+const START_STAGGER_MS = 180;
 
 const PlayerPoolContext = createContext(null);
 
@@ -20,7 +23,7 @@ const canUseVideoNetwork = () => {
 
 const embedSrc = (id) => {
   const origin = typeof window === "undefined" ? "" : `&origin=${encodeURIComponent(window.location.origin)}`;
-  return `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&loop=1&playlist=${id}&controls=0&playsinline=1&rel=0&modestbranding=1&disablekb=1&fs=0&enablejsapi=1${origin}`;
+  return `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&loop=1&playlist=${id}&controls=0&playsinline=1&rel=0&modestbranding=1&disablekb=1&fs=0&iv_load_policy=3&enablejsapi=1${origin}`;
 };
 
 const commandPlayer = (iframe, func) => {
@@ -41,6 +44,7 @@ const buildColumns = (videos) => {
 
 const createPlayerPool = (max) => {
   let used = 0;
+  let started = 0;
   const waiters = new Set();
 
   const notify = () => {
@@ -49,9 +53,11 @@ const createPlayerPool = (max) => {
 
   return {
     acquire() {
-      if (used >= max) return false;
+      if (used >= max) return -1;
       used += 1;
-      return true;
+      const order = started;
+      started += 1;
+      return order;
     },
     release() {
       used = Math.max(0, used - 1);
@@ -70,6 +76,7 @@ const VideoTile = ({ video, allowPlay }) => {
   const pool = useContext(PlayerPoolContext);
   const playingRef = useRef(false);
   const visibleRef = useRef(false);
+  const startTimerRef = useRef(0);
   const [playing, setPlaying] = useState(false);
   const [ready, setReady] = useState(false);
 
@@ -81,15 +88,18 @@ const VideoTile = ({ video, allowPlay }) => {
       commandPlayer(iframe, "mute");
       commandPlayer(iframe, "playVideo");
     };
-    const timers = [400, 1200, 2400].map((ms) => window.setTimeout(nudge, ms));
+    const timers = [300, 1000, 2200].map((ms) => window.setTimeout(nudge, ms));
     return () => timers.forEach((id) => window.clearTimeout(id));
   }, [playing]);
 
   useEffect(() => {
     const tile = tileRef.current;
-    if (!tile || !allowPlay || !pool || !("IntersectionObserver" in window)) return;
+    if (!tile || !allowPlay || !pool || video.short || !("IntersectionObserver" in window)) {
+      return;
+    }
 
     const stop = () => {
+      window.clearTimeout(startTimerRef.current);
       if (!playingRef.current) return;
       playingRef.current = false;
       setPlaying(false);
@@ -99,20 +109,22 @@ const VideoTile = ({ video, allowPlay }) => {
 
     const tryPlay = () => {
       if (!visibleRef.current || playingRef.current) return;
-      if (!pool.acquire()) return;
+      const order = pool.acquire();
+      if (order < 0) return;
       playingRef.current = true;
-      setPlaying(true);
+      startTimerRef.current = window.setTimeout(() => setPlaying(true), order * START_STAGGER_MS);
     };
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        visibleRef.current = entry.isIntersecting && entry.intersectionRatio >= VISIBLE_RATIO;
+        const ratio = entry.intersectionRatio;
+        if (ratio >= START_RATIO) visibleRef.current = true;
+        else if (ratio <= STOP_RATIO) visibleRef.current = false;
+
         if (visibleRef.current) tryPlay();
         else stop();
       },
-      // Viewport root: the wall itself always contains its tiles, so a wall
-      // root would keep players alive after the hero scrolls away.
-      { threshold: [0, VISIBLE_RATIO, 0.6, 1] },
+      { threshold: [0, STOP_RATIO, START_RATIO, 0.5, 1] },
     );
 
     observer.observe(tile);
@@ -123,7 +135,7 @@ const VideoTile = ({ video, allowPlay }) => {
       unsubscribe();
       stop();
     };
-  }, [allowPlay, pool]);
+  }, [allowPlay, pool, video.short]);
 
   return (
     <div
@@ -133,7 +145,8 @@ const VideoTile = ({ video, allowPlay }) => {
       <img
         src={video.thumb}
         alt=""
-        loading="lazy"
+        loading="eager"
+        decoding="async"
         draggable={false}
         className="size-full object-cover"
       />
@@ -147,8 +160,7 @@ const VideoTile = ({ video, allowPlay }) => {
           referrerPolicy="strict-origin-when-cross-origin"
           onLoad={() => setReady(true)}
           className={cn(
-            "pointer-events-none absolute top-1/2 left-1/2 max-w-none -translate-x-1/2 -translate-y-1/2 border-0 transition-opacity duration-300",
-            video.short ? "h-[148%] w-[130%]" : "h-[130%] w-[346%]",
+            "pointer-events-none absolute top-1/2 left-1/2 h-[130%] w-[346%] max-w-none -translate-x-1/2 -translate-y-1/2 border-0 transition-opacity duration-200",
             ready ? "opacity-100" : "opacity-0",
           )}
         />
@@ -172,17 +184,29 @@ const TiltedVideoWall = ({ videos }) => {
     return () => document.removeEventListener("visibilitychange", onVisibility);
   }, []);
 
+  useEffect(() => {
+    const hosts = ["https://www.youtube-nocookie.com", "https://i.ytimg.com"];
+    const links = hosts.map((href) => {
+      const link = document.createElement("link");
+      link.rel = "preconnect";
+      link.href = href;
+      document.head.appendChild(link);
+      return link;
+    });
+    return () => links.forEach((link) => link.remove());
+  }, []);
+
   return (
     <PlayerPoolContext.Provider value={pool}>
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 select-none overflow-hidden"
-        style={{ perspective: "1200px" }}
       >
+        {/* Flat tilt: 3D perspective plus YouTube iframes drops frames while the columns scroll. */}
         <div
           className="absolute -inset-x-[15%] -inset-y-[30%] flex justify-center gap-3 sm:gap-4"
           style={{
-            transform: "rotateZ(-10deg) rotateY(-12deg) rotateX(3deg)",
+            transform: "rotateZ(-10deg)",
             transformOrigin: "70% 50%",
           }}
         >
@@ -200,6 +224,7 @@ const TiltedVideoWall = ({ videos }) => {
                     : {
                         animation: `scroll-col ${DURATIONS[ci]}s linear infinite`,
                         animationDirection: ci % 2 === 0 ? "normal" : "reverse",
+                        willChange: "transform",
                       }
                 }
               >

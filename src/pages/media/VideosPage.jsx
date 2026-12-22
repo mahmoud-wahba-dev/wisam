@@ -3,11 +3,16 @@ import { YOUTUBE_CHANNEL_LABEL, YOUTUBE_CHANNEL_URL } from "@/data/todaySlider";
 import MediaHero from "./components/MediaHero";
 import ProgramAlbums from "./components/ProgramAlbums";
 
-const heroVideos = youtubeVideos.slice(0, 18).map((v) => ({
-  id: v.id,
-  thumb: v.thumb,
-  short: v.short,
-}));
+// Shorts/reels boot slower in the hero wall, so the scrolling tiles use the
+// regular uploads only. hqdefault is enough for the small cropped cards.
+const heroVideos = youtubeVideos
+  .filter((video) => !video.short)
+  .slice(0, 12)
+  .map((video) => ({
+    id: video.id,
+    thumb: `https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`,
+    short: false,
+  }));
 
 const VideosPage = () => (
   <>
