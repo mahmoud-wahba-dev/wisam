@@ -158,11 +158,6 @@
     @apply py-8 sm:py-14;
   }
 
-  /* Active tab styling */
-  .tabs input:checked {
-    @apply text-primary;
-  }
-
   /* Scrolled navbar: the same navy → teal sweep as the footer / partners
      section, slightly translucent so the blur behind it still reads. */
   .navbar-gradient {
@@ -217,24 +212,6 @@
   --swiper-pagination-bottom: 4px;
 }
 
-/* ==========================================================================
-   Packages slider — content crossfade
-   The white card slides between fixed label slots; only its text fades.
-   Both directions run at once so the old package ghosts out under the
-   incoming one, as in the design.
-   ========================================================================== */
-
-@keyframes package-fade-up {
-  from {
-    opacity: 0;
-    transform: translateY(18px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
 /* Animated beam: a short dash travels along a pathLength=1 SVG path, then rests. */
 @keyframes beam-travel {
   0% {
@@ -267,15 +244,6 @@
     animation: none;
     flex-wrap: wrap;
     justify-content: center;
-  }
-}
-
-@keyframes package-content-out {
-  from {
-    opacity: 1;
-  }
-  to {
-    opacity: 0;
   }
 }
 

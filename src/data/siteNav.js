@@ -123,8 +123,24 @@ export const navSections = [
     label: "المركز الإعلامي",
     basePath: "/media-center",
     pages: [
-      { label: "شواهد (صور)", slug: "photos", page: "photos" },
-      { label: "مشاهد (فيديو)", slug: "videos", page: "videos" },
+      { label: "الشواهد (صور)", slug: "photos", page: "photos" },
+      { label: "المشاهد (فيديو)", slug: "videos", page: "videos" },
+      {
+        label: "الهوية البصرية",
+        slug: "visual-identity",
+        children: [
+          {
+            label: "شعار جمعية وسام",
+            slug: "logo",
+            page: "brand-logo",
+          },
+          {
+            label: "دليل الهوية البصرية",
+            slug: "guidelines",
+            page: "brand-guidelines",
+          },
+        ],
+      },
     ],
   },
   {

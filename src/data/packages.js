@@ -1,4 +1,4 @@
-// Membership packages shared by the home slider and the memberships page.
+// Membership packages shown on the memberships page.
 export const packages = [
   {
     id: "knowledge",

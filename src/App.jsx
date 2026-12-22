@@ -1,4 +1,3 @@
-import "./App.css";
 import { lazy } from "react";
 import { createBrowserRouter, Navigate, RouterProvider } from "react-router";
 import MasterLayout from "./layout/MasterLayout";
@@ -18,6 +17,8 @@ const NewsPage = lazy(() => import("@/pages/media/NewsPage"));
 const NewsDetail = lazy(() => import("@/pages/media/NewsDetail"));
 const PhotosPage = lazy(() => import("@/pages/media/PhotosPage"));
 const VideosPage = lazy(() => import("@/pages/media/VideosPage"));
+const BrandLogoPage = lazy(() => import("@/pages/media/BrandLogoPage"));
+const BrandGuidelinesPage = lazy(() => import("@/pages/media/BrandGuidelinesPage"));
 const VisitUs = lazy(() => import("@/pages/contact/VisitUs"));
 const ShareFeedback = lazy(() => import("@/pages/contact/ShareFeedback"));
 const ContactUs = lazy(() => import("@/pages/contact/ContactUs"));
@@ -163,6 +164,15 @@ const router = createBrowserRouter([
               { path: "news", element: <NewsPage /> },
               { path: "photos", element: <PhotosPage /> },
               { path: "videos", element: <VideosPage /> },
+              {
+                path: "visual-identity",
+                element: <Navigate to="/media-center/visual-identity/logo" replace />,
+              },
+              { path: "visual-identity/logo", element: <BrandLogoPage /> },
+              {
+                path: "visual-identity/guidelines",
+                element: <BrandGuidelinesPage />,
+              },
             ],
           },
           {

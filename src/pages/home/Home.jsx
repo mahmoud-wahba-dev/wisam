@@ -6,7 +6,6 @@ import TodaySlider from "./components/TodaySlider";
 import OurProducts from "./components/OurProducts";
 import Marafeqna from "./components/OurPrograms";
 import News from "./components/News";
-// import Packages from "./components/Packages";
 import DownloadApp from "./components/DownloadApp";
 import Stats from "./components/Stats";
 import Partners from "./components/Partners";
@@ -31,7 +30,6 @@ const Home = () => {
       <TodaySlider />
       <OurProducts />
       <Stats />
-      {/* <Packages /> */}
       <DownloadApp />
       <Partners />
     </>

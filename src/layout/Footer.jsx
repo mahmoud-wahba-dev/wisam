@@ -27,11 +27,27 @@ const FooterColumn = ({ section }) => (
   <div>
     <h2 className="mb-6 text-lg font-bold sm:text-xl">{section.label}</h2>
     <ul className="space-y-3.5">
-      {section.pages.map(({ label, slug }) => (
-        <FooterLink key={label} to={`${section.basePath}/${slug}`}>
-          {label}
-        </FooterLink>
-      ))}
+      {section.pages.map((page) =>
+        page.children ? (
+          <li key={page.label}>
+            <p className="text-base font-semibold text-white/90">{page.label}</p>
+            <ul className="mt-2 space-y-2 border-s border-white/20 ps-4">
+              {page.children.map((child) => (
+                <FooterLink
+                  key={child.label}
+                  to={`${section.basePath}/${page.slug}/${child.slug}`}
+                >
+                  {child.label}
+                </FooterLink>
+              ))}
+            </ul>
+          </li>
+        ) : (
+          <FooterLink key={page.label} to={`${section.basePath}/${page.slug}`}>
+            {page.label}
+          </FooterLink>
+        ),
+      )}
     </ul>
   </div>
 );

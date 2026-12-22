@@ -26,7 +26,7 @@ export const story = {
   lead: "كل حكاية عظيمة تبدأ من فكرة بسيطة",
   year: "2014م",
   // Qader celebration photo (2400×1600). Cloudinary crops it to the tall
-  // timeline frame. The previous local photo stays in `story/side.jpg`.
+  // timeline frame.
   sidePhoto: {
     id: "0E1A1305",
     version: 1796309398,

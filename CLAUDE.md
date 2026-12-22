@@ -14,7 +14,7 @@ Arabic, right-to-left marketing site (`<html lang="ar" dir="rtl">`).
 - `src/pages/<page>/`: route pages. Homepage sections are in `src/pages/home/components/`.
 - `src/componets/` (spelled like this on purpose; don't rename it): shared `ui/` components and `slider/`.
 - `src/data/`: static content (nav, news, products, programs…). Put copy here, not inside components.
-- `src/lib/utils.js`: `cn()` (clsx + tailwind-merge). `src/lib/placeholder.js`: `ph(seed, w, h)` and `box(w, h, label)` for placeholder images.
+- `src/lib/utils.js`: `cn()` (clsx + tailwind-merge).
 
 ## Conventions
 - RTL first: use logical utilities (`ms-*`, `me-*`, `ps-*`, `pe-*`, `start-*`, `end-*`) rather than `ml`/`mr`/`left`/`right`. Mirror any directional animation.

@@ -5,8 +5,8 @@ import Breadcrumbs from "@/componets/ui/Breadcrumbs";
 import TiltedImageWall from "./TiltedImageWall";
 
 const tabs = [
-  { label: "شواهد (صور)", to: "/media-center/photos", icon: Camera },
-  { label: "مشاهد (فيديو)", to: "/media-center/videos", icon: Film },
+  { label: "الشواهد (صور)", to: "/media-center/photos", icon: Camera },
+  { label: "المشاهد (فيديو)", to: "/media-center/videos", icon: Film },
 ];
 
 const MediaHero = ({
@@ -37,7 +37,7 @@ const MediaHero = ({
               to={to}
               role="tab"
               className={({ isActive }) =>
-                `inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-bold transition-all duration-200 ${
+                `inline-flex h-10 items-center justify-center gap-2 rounded-full px-5 pt-1 text-sm font-bold transition-all duration-200 ${
                   isActive
                     ? "bg-primary text-white shadow-lg shadow-primary/30"
                     : "bg-white/10 text-white/70 hover:bg-white/20 hover:text-white"
