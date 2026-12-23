@@ -1,7 +1,7 @@
 import { YOUTUBE_CHANNEL_LABEL, YOUTUBE_CHANNEL_URL } from "@/data/todaySlider";
 import { videoWallClips } from "@/data/videoWall";
 import MediaHero from "./components/MediaHero";
-import ProgramAlbums from "./components/ProgramAlbums";
+import VideoGrid from "./components/VideoGrid";
 
 const VideosPage = () => (
   <>
@@ -13,7 +13,7 @@ const VideosPage = () => (
       ctaLabel={YOUTUBE_CHANNEL_LABEL}
       ctaHref={YOUTUBE_CHANNEL_URL}
     />
-    <ProgramAlbums />
+    <VideoGrid />
   </>
 );
 
