@@ -24,7 +24,7 @@ const MediaHero = ({
 
   return (
     <section className="relative min-h-[70vh] overflow-hidden bg-secondary pt-36 pb-16 text-white sm:pt-44 sm:pb-20">
-      {videos?.length ? <TiltedVideoWall videos={videos} /> : <TiltedImageWall images={images} />}
+      {videos?.length ? <TiltedVideoWall clips={videos} /> : <TiltedImageWall images={images} />}
 
       <div className="container relative">
         <Breadcrumbs items={["المركز الإعلامي", breadcrumbLabel]} />
